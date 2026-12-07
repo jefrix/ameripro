@@ -293,15 +293,16 @@ box(0.03, 0.72, 0.04, M.black, -2.15, 2.55, 0, 'Windshield_Divider');
   box(0.02, 1.3, 0.02, M.black, -2.3, 1.8, s*1.16, 'Door_Seam');
   // door decal
   const t = textTex(512, 256, (g, w, h) => {
-    g.fillStyle = '#f4f5f2'; g.fillRect(0, 0, w, h);
-    g.fillStyle = '#1d2321'; g.font = '500 70px Georgia, serif'; g.fillText('AmeriPro', 70, 95);
-    g.strokeStyle = '#1d2321'; g.lineWidth = 3; g.strokeRect(70, 112, 330, 34);
-    g.font = '24px Arial'; g.fillText('ENVIRONMENTAL SERVICES', 95, 138);
-    g.font = 'bold 42px Arial'; g.fillText('478-595-3906', 90, 200);
-    g.font = 'bold 30px Arial'; g.fillText('US DOT 4054157', 140, 245);
+    g.clearRect(0, 0, w, h);
+    g.fillStyle = '#1d2321'; g.strokeStyle = '#1d2321'; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+    const cx = w / 2, wA = fit(g, 'AmeriPro', cx, 88, 400, '500', 76, 'Georgia, serif');
+    g.lineWidth = 3; g.strokeRect(cx - wA / 2, 104, wA, 36);
+    fit(g, 'ENVIRONMENTAL SERVICES', cx, 130, wA - 20, '400', 24, 'Arial, sans-serif');
+    fit(g, '478-595-3906', cx, 192, 440, 'bold', 44, 'Arial, sans-serif');
+    fit(g, 'US DOT 4054157', cx, 238, 440, 'bold', 32, 'Arial, sans-serif');
   });
-  const dec = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 0.4), new THREE.MeshStandardMaterial({ map:t, roughness:0.4, name:'Decal_Door' }));
-  dec.position.set(-2.85, 1.65, s*1.162); dec.rotation.y = s > 0 ? 0 : Math.PI; add(dec, truck, 'Door_Decal');
+  const dec = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 0.4), new THREE.MeshStandardMaterial({ map:t, roughness:0.4, transparent:true, alphaTest:0.05, name:'Decal_Door' }));
+  dec.position.set(-3.08, 1.65, s*1.162); dec.rotation.y = s > 0 ? 0 : Math.PI; add(dec, truck, 'Door_Decal');
   // mirrors
   cylY(0.012, 0.9, M.chrome, -2.05, 2.45, s*1.42, 'Mirror_Arm');
   rbox(0.12, 0.5, 0.22, 0.04, M.chrome, -2.05, 2.55, s*1.5, 'Mirror');
@@ -536,6 +537,8 @@ const VIEWS = {
   driver: { pos:[-5.2, 3.2, -13], tgt:[-5.2, 1.6, 0] },
   rear:   { pos:[-17, 4.0, 5.5],  tgt:[-8.5, 1.8, 0] },
   pump:   { pos:[-2.2, 1.6, -4.6], tgt:[-4.5, 1.0, -1.0] },
+  door:   { pos:[-3.1, 1.7, 3.6], tgt:[-3.1, 1.7, 1.16] },
+  doorL:  { pos:[-3.1, 1.7, -3.6], tgt:[-3.1, 1.7, -1.16] },
 };
 let anim = null;
 function goView(k) {
