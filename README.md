@@ -10,6 +10,15 @@ interactive three.js model of the truck (`/pumptruck/truck3d.html`) with a
 `python3 scripts/build-pumptruck.py` (needs `markdown-it-py`) to rebuild
 `pumptruck/index.html`. Re-export the PDF from the SOP doc when the text changes.
 
+`/pumptruck/checklist.html` is the drivers' tablet shift checklist: pre-trip,
+each trap stop, each frac-tank offload and end of day, with gas-reading
+warnings and a finger signature. Records are stored only in that tablet's
+browser (localStorage); the office downloads a PDF per shift or a CSV of all
+shifts from its Records screen at check-in, then clears downloaded records.
+It works offline after the first load (`pumptruck/sw.js`). jsPDF is vendored
+in `pumptruck/vendor/`. Checklist items live at the top of the page script;
+keep them in step with `pumptruck/SOP.md`.
+
 Future Concepts is at `/future-concepts.html`, linked from the main operations
 header and the mobile water-treatment portal. It collects flood response,
 DryForce, HybridForce-60, Reclaim-25, SmartTrap / GREX-1000 and the pump-skid

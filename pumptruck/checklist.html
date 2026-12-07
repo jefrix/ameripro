@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pump Truck Shift Checklist | AmeriPro</title>
+<link rel="icon" href="../favicon.ico" type="image/x-icon">
+<link rel="manifest" href="checklist.webmanifest">
+<meta name="theme-color" content="#1c2a1c">
+<!-- Records are kept only in this browser on this tablet (localStorage). Export them at check-in. -->
+<style>
+:root{--bg:#eef1ee;--card:#fff;--fg:#151a16;--mute:#5a645d;--line:#cbd3cd;--green:#3aa915;--greendk:#24760a;--amber:#b56a00;--amberbg:#fff3df;--red:#b8281f;--redbg:#fde8e5;--bar:#1c2a1c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit;color:inherit}
+.bar{position:sticky;top:0;z-index:5;background:var(--bar);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px}
+.bar b{color:#7fe05a}
+.bar nav{display:flex;gap:8px}
+.bar button{background:#2c3e2c;border:1px solid #3e573e;color:#fff;border-radius:8px;padding:9px 14px;font-weight:600}
+.bar button.on{background:var(--green);border-color:var(--green);color:#0d1a08}
+main{max-width:900px;margin:0 auto;padding:16px 14px 120px;display:grid;gap:16px}
+h1{font-size:26px;margin:4px 0}
+h2{font-size:20px;margin:0}
+p{margin:0}
+.mute{color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.card>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:16px 18px;background:#f6f8f6;border-bottom:1px solid var(--line)}
+.card>summary::-webkit-details-marker{display:none}
+.card>summary h2{flex:1}
+.card:not([open])>summary{border-bottom:0}
+.body{padding:14px 18px 18px;display:grid;gap:14px}
+.prog{font-weight:700;font-size:15px;padding:4px 10px;border-radius:20px;background:#e6ebe7;white-space:nowrap}
+.prog.done{background:var(--green);color:#0d1a08}
+.fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.fields label{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--mute)}
+.fields .wide{grid-column:1/-1}
+input[type=text],input[type=number],input[type=time],select,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:8px;background:#fff;font-size:17px;color:var(--fg);font-weight:400}
+textarea{min-height:70px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:3px solid #9fe07f;border-color:var(--green)}
+.req::after{content:" *";color:var(--red)}
+h3{font-size:15px;text-transform:uppercase;letter-spacing:.04em;color:var(--greendk);margin:6px 0 0}
+.chk{display:flex;gap:14px;align-items:flex-start;padding:10px 6px;border-bottom:1px solid #eef1ee;cursor:pointer}
+.chk input{width:28px;height:28px;flex:none;margin:0;accent-color:var(--green)}
+.chk input:checked+span{color:var(--mute)}
+.btn{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:13px 18px;font-weight:700;cursor:pointer}
+.btn.pri{background:var(--green);border-color:var(--green);color:#0d1a08}
+.btn.big{font-size:19px;padding:16px 22px;width:100%}
+.btn.warn{color:var(--red);border-color:#e7b4ae}
+.btn.sm{padding:8px 12px;font-size:15px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.alert{border-radius:10px;padding:12px 14px;font-weight:600}
+.alert.red{background:var(--redbg);color:var(--red);border:1.5px solid var(--red)}
+.alert.amber{background:var(--amberbg);color:var(--amber);border:1.5px solid var(--amber)}
+.alert.info{background:#e7f2fb;color:#1c4f7a;border:1.5px solid #9cc3e4}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;display:grid;gap:14px}
+.sig{border:2px dashed var(--line);border-radius:10px;background:#fff;touch-action:none;width:100%;height:180px;display:block}
+.rec{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:10px}
+.rec .meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;color:var(--mute)}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:3px 9px;border-radius:20px;background:#e6ebe7}
+.tag.ok{background:#dff3d6;color:var(--greendk)}
+.tag.no{background:var(--amberbg);color:var(--amber)}
+.miss{margin:0;padding-left:20px;font-size:15px;color:var(--red)}
+#modal{position:fixed;inset:0;background:#000a;display:flex;align-items:center;justify-content:center;padding:20px;z-index:20}
+#modal[hidden]{display:none}
+#modal .box{background:#fff;border-radius:14px;padding:22px;max-width:460px;width:100%;display:grid;gap:16px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--bar);color:#fff;padding:12px 18px;border-radius:10px;font-weight:600;z-index:30;opacity:0;transition:opacity .25s;pointer-events:none}
+#toast.show{opacity:1}
+.floatbar{position:fixed;left:0;right:0;bottom:0;background:#fffffff2;border-top:1px solid var(--line);padding:10px 14px;z-index:4}
+.floatbar .inner{max-width:900px;margin:0 auto;display:flex;gap:10px}
+.floatbar .btn{flex:1}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div><b>AmeriPro</b> pump truck checklist</div>
+  <nav><button data-go="shift" id="navShift">Shift</button><button data-go="records" id="navRec">Records</button></nav>
+</header>
+<main id="app"></main>
+<div id="modal" hidden><div class="box"><p id="mText"></p><div class="row"><button class="btn" id="mNo">Cancel</button><button class="btn pri" id="mYes">OK</button></div></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="vendor/jspdf.umd.min.js"></script>
+<script>
+"use strict";
+// ---------- checklist content (from the SOP) ----------
+const PRE = [
+  {t: "Chassis walk-around", i: [
+    "Tires: tread, inflation and sidewalls on every axle, lift axle included",
+    "Wheels: lug nuts tight, no rust trails or cracks",
+    "Air builds to governor cut-out; no leaks; brakes hold on a tug test",
+    "Lift axle raises and lowers",
+    "All lights work, including the tank work lights",
+    "Mirrors, wipers, horn, backup alarm and backup camera",
+    "Fluids: engine oil, coolant, hydraulic, washer; no leaks under the truck",
+    "Rear bumper / ICC bar secure; mud flaps present",
+    "Fire extinguisher charged; triangles, first-aid kit, eyewash and spill kit stocked",
+    "Paperwork: registration, insurance, FOG permit, manifests, annual inspection current"]},
+  {t: "Vacuum system", i: [
+    "Pump oil above the dipstick minimum (ISO VG 150)",
+    "Moisture traps and oil-catch muffler drained (never with vacuum on the tank)",
+    "Primary float clean and moving freely",
+    "Vacuum gauge reads zero with the system vented",
+    "Pressure and vacuum relief valves free, not painted or greased over",
+    "Rear and side valves open and close fully; caps and gaskets present",
+    "Sight glasses clean and not cracked",
+    "Suction hoses: no cuts, kinks or crushed sections; cam-locks lock",
+    "Top manway gasket sound; lid clamps close tight",
+    "Tank empty, or its level recorded below"]},
+  {t: "Safety gear", i: [
+    "4-gas monitor bump-tested today",
+    "PPE on board: safety glasses, face shield, gloves, boots, hi-vis vest, hearing protection",
+    "Cones, lid hook, absorbent pads and drain covers on board"]}
+];
+const STOP = [
+  {t: "Site setup", i: [
+    "Checked in with the manager; confirmed which traps; asked about chemicals or bulk fryer oil",
+    "Walked the route: overhead lines, canopies, soft ground, traffic",
+    "Truck close, hose run short and straight, trap upwind of the exhaust",
+    "Parking brake set, transmission in neutral, wheels chocked",
+    "Cones behind the truck and around the hose path",
+    "Gas monitor on; all PPE on",
+    "Absorbent pads down at the hose connection and the trap",
+    "Before photo taken"]},
+  {t: "Open the trap and start the vacuum", i: [
+    "Monitor at the lid seam before lifting; lid lifted with a hook, standing upwind",
+    "Opening aired out 1 to 2 minutes; gas readings entered above",
+    "Hose cam-locked to the rear valve; arms closed and pinned",
+    "All tank valves closed; top manway clamped",
+    "PTO engaged at idle, parking brake set, neutral",
+    "4-way lever on VACUUM; engine at pump RPM; about 15 in. Hg built"]},
+  {t: "Pump", i: [
+    "Grease cap, water and solids all removed (full pump-out)",
+    "Helper kept the hose end under the liquid, away from baffles and tees",
+    "No chemicals added",
+    "Stopped at about 90% full on the sight glasses"]},
+  {t: "Finish and close out", i: [
+    "Hose cleared; rear valve closed",
+    "Lever to neutral, idle, PTO off; tank vented to atmosphere",
+    "Hose drained and uncoupled over a pad; valve capped",
+    "Trap inspected from outside; after photo taken",
+    "Any damage reported to the customer and written on the manifest",
+    "Lid back on, seated flush, does not rock",
+    "Drips cleaned up; used pads bagged",
+    "Manifest filled out and signed by the customer",
+    "Walk-around: valves capped, manway clamped, hoses stowed, chocks pulled, lift axle down if loaded",
+    "Cones picked up last"]}
+];
+const OFF = [
+  {t: "Before connecting", i: [
+    "Parked level at the fill connection, inside containment; brake set, chocked",
+    "Frac tank has room for the whole load plus 10%",
+    "Frac tank vent or hatch open",
+    "Frac tank drain and other valves closed and capped",
+    "Containment berm checked: no standing water, plug closed, no holes",
+    "Drip pans or absorbent under both connections",
+    "Gas monitor on; standing upwind of the vent and fill point"]},
+  {t: "Connect and offload", i: [
+    "Hose cam-locked at both ends, arms pinned (pressure-rated hose if pressurizing)",
+    "Frac fill valve opened first, then the truck rear valve",
+    "Lever never switched between vacuum and pressure with the tank under vacuum",
+    "Stayed at or under 10 psi (never above 15 psi)",
+    "Watched the hose and both connections the whole time"]},
+  {t: "Disconnect", i: [
+    "Lever to neutral, idle, PTO off",
+    "Truck tank vented to zero before touching any fitting",
+    "Truck rear valve closed, then the frac fill valve",
+    "Hose drained into the frac tank; both ends uncoupled over drip pans and capped",
+    "Drips inside containment cleaned up"]}
+];
+const EOD = [
+  {t: "End of day", i: [
+    "Tank offloaded, or level recorded if held overnight; not under pressure",
+    "Hoses rinsed, drained and stowed; cam-lock caps on",
+    "Moisture traps and oil-catch muffler drained; pump oil checked",
+    "Pump dried out if run above 15 in. Hg or water showed in the muffler",
+    "Truck and valves rinsed; spill kit restocked",
+    "Post-trip DVIR completed and signed",
+    "Manifests and frac tank log filed"]}
+];
+
+const F_SHIFT = [["driver","Driver name","text",1],["truck","Truck / plate","text",1],["tankCap","Tank capacity (gal)","number"],["pumpRpm","Pump engine RPM","number"],["odoStart","Odometer at start","number"],["tankStart","Tank level at start (gal)","number"]];
+const F_STOP = [["customer","Customer / restaurant","text",1],["address","Address","text"],["arrive","Arrival time","time"],["trapSize","Trap size (gal)","number"],["h2s","H2S at opening (ppm)","number"],["lel","LEL (%)","number"],["o2","O2 (%)","number"],["gallons","Gallons removed","number"],["signer","Customer who signed manifest","text"],["notes","Trap condition / notes","area"]];
+const F_OFF = [["time","Time","time"],["method","Method","select",0,["Gravity","Pressure assist"]],["h2s","H2S at vent (ppm)","number"],["fracBefore","Frac tank level before (gal)","number"],["load","Truck load (gal)","number"],["offloaded","Gallons offloaded","number"],["fracAfter","Frac tank level after (gal)","number"],["psi","Highest pressure used (psi)","number"],["notes","Notes","area"]];
+const F_EOD = [["odoEnd","Odometer at end","number"],["tankEnd","Tank level at end (gal)","number"],["defects","Defects or problems to report","area"]];
+
+// ---------- storage ----------
+const KEY = "ameripro-pt-checklist-v1";
+function load() {
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && Array.isArray(s.records)) return s; } catch (e) {}
+  return {current: null, records: []};
+}
+let S = load(), saveOk = true;
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); saveOk = true; }
+  catch (e) { saveOk = false; toast("Could not save on this tablet. Download the records now."); }
+}
+let saveTimer = null;
+function saveSoon() { clearTimeout(saveTimer); saveTimer = setTimeout(save, 300); }
+
+// ---------- helpers ----------
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pad = n => String(n).padStart(2, "0");
+function nowTime() { const d = new Date(); return pad(d.getHours()) + ":" + pad(d.getMinutes()); }
+function fmtDate(iso) { const d = new Date(iso); return d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate()); }
+function fmtDT(iso) { const d = new Date(iso); return fmtDate(iso) + " " + pad(d.getHours()) + ":" + pad(d.getMinutes()); }
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), 2600); }
+function ask(msg, yesLabel) {
+  return new Promise(res => {
+    $("#mText").textContent = msg; $("#mYes").textContent = yesLabel || "OK";
+    $("#modal").hidden = false;
+    const done = v => { $("#modal").hidden = true; $("#mYes").onclick = $("#mNo").onclick = null; res(v); };
+    $("#mYes").onclick = () => done(true); $("#mNo").onclick = () => done(false);
+  });
+}
+function newShift() {
+  return {id: "s" + Date.now(), started: new Date().toISOString(), f: {}, pre: {c: {}}, stops: [], offs: [], eod: {f: {}, c: {}}, sig: null, finished: null, exported: {pdf: false, csv: false}};
+}
+function getObj(path) { // "stops.0" -> object
+  let o = S.current; for (const p of path.split(".")) o = o[/^\d+$/.test(p) ? +p : p]; return o;
+}
+function count(list, c) { let n = 0, d = 0; list.forEach((g, gi) => g.i.forEach((_, ii) => { n++; if (c[gi + "-" + ii]) d++; })); return [d, n]; }
+function missed(list, c) { const m = []; list.forEach((g, gi) => g.i.forEach((t, ii) => { if (!c[gi + "-" + ii]) m.push(t); })); return m; }
+function gasLevel(f) {
+  const h = parseFloat(f.h2s), l = parseFloat(f.lel), o = parseFloat(f.o2);
+  if ((h >= 20) || (l >= 10) || (!isNaN(o) && (o < 19.5 || o > 23.5))) return "red";
+  if (h >= 10) return "amber";
+  return "";
+}
+function gasHTML(f) {
+  const g = gasLevel(f);
+  if (g === "red") return '<div class="alert red">STOP WORK. Close the valves, move everyone upwind and call the supervisor. Do not enter or lean over the opening.</div>';
+  if (g === "amber") return '<div class="alert amber">H2S at 10 ppm or more: step back upwind, let the opening air out, and recheck before you resume.</div>';
+  return "";
+}
+
+// ---------- rendering ----------
+function fieldsHTML(defs, base, vals) {
+  return '<div class="fields">' + defs.map(([k, label, type, req, opts]) => {
+    const p = base + ".f." + k, v = vals[k] == null ? "" : vals[k];
+    let input;
+    if (type === "area") input = '<textarea data-path="' + p + '">' + esc(v) + "</textarea>";
+    else if (type === "select") input = '<select data-path="' + p + '"><option value=""></option>' + opts.map(o => "<option" + (o === v ? " selected" : "") + ">" + esc(o) + "</option>").join("") + "</select>";
+    else input = '<input type="' + type + '"' + (type === "number" ? ' inputmode="decimal" step="any"' : "") + ' data-path="' + p + '" value="' + esc(v) + '">';
+    return '<label class="' + (type === "area" ? "wide" : "") + '"><span class="' + (req ? "req" : "") + '">' + esc(label) + "</span>" + input + "</label>";
+  }).join("") + "</div>";
+}
+function checksHTML(list, base, c) {
+  return list.map((g, gi) => "<h3>" + esc(g.t) + "</h3>" + g.i.map((t, ii) => {
+    const k = gi + "-" + ii;
+    return '<label class="chk"><input type="checkbox" data-path="' + base + ".c." + k + '"' + (c[k] ? " checked" : "") + "><span>" + esc(t) + "</span></label>";
+  }).join("")).join("");
+}
+function card(id, title, list, c, inner, extraBtn, open) {
+  const [d, n] = count(list, c);
+  return '<details class="card" data-card="' + id + '"' + (open ? " open" : "") + '><summary><h2>' + esc(title) + '</h2><span class="prog' + (d === n ? " done" : "") + '" data-prog="' + id + '">' + d + " / " + n + "</span>" + (extraBtn || "") + '</summary><div class="body">' + inner + "</div></details>";
+}
+
+let view = "shift";
+function render() {
+  $("#navShift").classList.toggle("on", view === "shift");
+  $("#navRec").classList.toggle("on", view === "records");
+  const unexp = S.records.filter(r => !r.exported.pdf && !r.exported.csv);
+  $("#navRec").textContent = "Records" + (S.records.length ? " (" + S.records.length + ")" : "");
+  let html = "";
+  if (!saveOk) html += '<div class="alert red">This tablet could not save the last change. Download your records now.</div>';
+  const old = unexp.filter(r => Date.now() - new Date(r.finished) > 2 * 864e5);
+  if (old.length) html += '<div class="alert amber">' + old.length + " shift record" + (old.length > 1 ? "s are" : " is") + " more than 2 days old and not downloaded. Office: open Records and export them.</div>";
+  if (view === "records") html += recordsHTML();
+  else if (view === "finish") html += finishHTML();
+  else html += S.current ? shiftHTML() : homeHTML(unexp.length);
+  $("#app").innerHTML = html;
+  if (view === "finish") initSig();
+  window.scrollTo(0, view === "shift" ? window.scrollY : 0);
+}
+function homeHTML(nUnexp) {
+  return '<section class="hero"><h1>Start of shift</h1><p>Work through the checklist as you go. Everything saves on this tablet. At the end of the shift, sign and save the record; the office downloads it when you turn the tablet in.</p>' +
+    '<button class="btn pri big" data-act="start">Start a new shift</button>' +
+    (nUnexp ? '<p class="mute">' + nUnexp + " finished shift" + (nUnexp > 1 ? "s" : "") + " on this tablet not yet downloaded.</p>" : "") +
+    '<p class="mute">Full procedure: <a href="index.html">Pump truck SOP</a>. Never enter a grease trap, interceptor or frac tank.</p></section>';
+}
+function shiftHTML() {
+  const s = S.current;
+  let h = '<section class="hero"><div class="row" style="justify-content:space-between"><h1>Shift started ' + esc(fmtDT(s.started)) + '</h1><button class="btn warn sm" data-act="discard">Discard shift</button></div>' + fieldsHTML(F_SHIFT, "", s.f) + "</section>";
+  h += card("pre", "Pre-trip inspection", PRE, s.pre.c, checksHTML(PRE, "pre", s.pre.c), "", true);
+  s.stops.forEach((st, i) => {
+    const id = "stops." + i, title = "Trap stop " + (i + 1) + (st.f.customer ? ": " + st.f.customer : "");
+    h += card(id, title, STOP, st.c, fieldsHTML(F_STOP, id, st.f) + '<div data-gas="' + id + '">' + gasHTML(st.f) + "</div>" + checksHTML(STOP, id, st.c) + '<div class="row"><button class="btn warn sm" data-act="rm" data-what="stops" data-i="' + i + '">Remove this stop</button></div>', "", i === s.stops.length - 1);
+  });
+  s.offs.forEach((of, i) => {
+    const id = "offs." + i;
+    h += card(id, "Frac tank offload " + (i + 1), OFF, of.c, fieldsHTML(F_OFF, id, of.f) + '<div data-gas="' + id + '">' + gasHTML(of.f) + '</div><div data-frac="' + id + '">' + fracHTML(of.f) + "</div>" + checksHTML(OFF, id, of.c) + '<div class="row"><button class="btn warn sm" data-act="rm" data-what="offs" data-i="' + i + '">Remove this offload</button></div>', "", i === s.offs.length - 1);
+  });
+  h += '<div class="row"><button class="btn" data-act="addstop">+ Add trap stop</button><button class="btn" data-act="addoff">+ Add frac tank offload</button></div>';
+  h += card("eod", "End of day", EOD, s.eod.c, fieldsHTML(F_EOD, "eod", s.eod.f) + checksHTML(EOD, "eod", s.eod.c), "", false);
+  h += '<div class="floatbar"><div class="inner"><button class="btn" data-act="addstop">+ Trap stop</button><button class="btn" data-act="addoff">+ Offload</button><button class="btn pri" data-act="finish">Finish and sign</button></div></div>';
+  return h;
+}
+function fracHTML(f) {
+  const psi = parseFloat(f.psi);
+  let out = "";
+  if (psi > 15) out += '<div class="alert red">Pressure above 15 psi can rupture the tank. Stop and bleed it down.</div>';
+  else if (psi > 10) out += '<div class="alert amber">Above the 10 psi relief setting. Check the relief valve.</div>';
+  return out;
+}
+function allMissed(s) {
+  const m = [];
+  const add = (label, list, c) => { const x = missed(list, c); if (x.length) m.push([label, x]); };
+  add("Pre-trip", PRE, s.pre.c);
+  s.stops.forEach((st, i) => add("Trap stop " + (i + 1) + (st.f.customer ? " (" + st.f.customer + ")" : ""), STOP, st.c));
+  s.offs.forEach((of, i) => add("Offload " + (i + 1), OFF, of.c));
+  add("End of day", EOD, s.eod.c);
+  return m;
+}
+function finishHTML() {
+  const s = S.current, m = allMissed(s), nm = m.reduce((a, x) => a + x[1].length, 0);
+  let h = '<section class="hero"><h1>Finish shift</h1>';
+  const need = [];
+  if (!s.f.driver) need.push("driver name"); if (!s.f.truck) need.push("truck / plate");
+  s.stops.forEach((st, i) => { if (!st.f.customer) need.push("customer name for trap stop " + (i + 1)); });
+  if (need.length) h += '<div class="alert red">Fill in: ' + esc(need.join(", ")) + ".</div>";
+  h += "<p>" + s.stops.length + " trap stop" + (s.stops.length === 1 ? "" : "s") + ", " + s.offs.length + " offload" + (s.offs.length === 1 ? "" : "s") + ".</p>";
+  if (nm) {
+    h += '<div class="alert amber">' + nm + " item" + (nm > 1 ? "s are" : " is") + " not checked. They will show as NOT CHECKED on the record. Explain them in the notes if needed.</div>";
+    h += '<details><summary><b>Show the unchecked items</b></summary>' + m.map(([lab, xs]) => "<div><b>" + esc(lab) + '</b><ul class="miss">' + xs.map(x => "<li>" + esc(x) + "</li>").join("") + "</ul></div>").join("") + "</details>";
+  } else h += '<div class="alert info">Every item is checked.</div>';
+  h += '<p><b>Driver signature</b> <span class="mute">(sign with your finger)</span></p><canvas class="sig" id="sig"></canvas>';
+  h += '<div class="row"><button class="btn" data-act="sigclear">Clear signature</button></div>';
+  h += '<p class="mute">I completed this shift following the pump truck SOP. Items marked NOT CHECKED were not done or not checked.</p>';
+  h += '<div class="row"><button class="btn" data-act="back">Back to checklist</button><button class="btn pri" data-act="save"' + (need.length ? " disabled" : "") + ">Save shift record</button></div></section>";
+  return h;
+}
+let sigDirty = false;
+function initSig() {
+  const c = $("#sig"), r = c.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+  c.width = r.width * dpr; c.height = r.height * dpr;
+  const g = c.getContext("2d"); g.scale(dpr, dpr); g.lineWidth = 2.5; g.lineCap = "round"; g.lineJoin = "round"; g.strokeStyle = "#111";
+  g.fillStyle = "#fff"; g.fillRect(0, 0, r.width, r.height);
+  sigDirty = false; let drawing = false, last = null;
+  const pt = e => { const b = c.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+  c.onpointerdown = e => { drawing = true; last = pt(e); c.setPointerCapture(e.pointerId); };
+  c.onpointermove = e => { if (!drawing) return; const p = pt(e); g.beginPath(); g.moveTo(last[0], last[1]); g.lineTo(p[0], p[1]); g.stroke(); last = p; sigDirty = true; };
+  c.onpointerup = c.onpointercancel = () => { drawing = false; };
+}
+
+function recordsHTML() {
+  const recs = S.records.slice().sort((a, b) => b.finished.localeCompare(a.finished));
+  let h = '<section class="hero"><h1>Shift records on this tablet</h1><p>Download each shift as a PDF for the file, or export all shifts to one spreadsheet. Clear records only after they are downloaded and saved somewhere safe.</p>' +
+    '<div class="row"><button class="btn pri" data-act="csv"' + (recs.length ? "" : " disabled") + '>Export all to spreadsheet (CSV)</button><button class="btn warn" data-act="clear"' + (recs.some(r => r.exported.pdf || r.exported.csv) ? "" : " disabled") + ">Clear downloaded records</button></div></section>";
+  if (!recs.length) h += '<p class="mute">No finished shifts yet.</p>';
+  recs.forEach(r => {
+    const gal = r.stops.reduce((a, s) => a + (parseFloat(s.f.gallons) || 0), 0);
+    const nm = allMissed(r).reduce((a, x) => a + x[1].length, 0);
+    h += '<div class="rec"><div class="row" style="justify-content:space-between"><h2>' + esc(fmtDate(r.started)) + " &middot; " + esc(r.f.driver || "") + '</h2><button class="btn pri sm" data-act="pdf" data-id="' + r.id + '">Download PDF</button></div>' +
+      '<div class="meta"><span>Truck ' + esc(r.f.truck || "") + "</span><span>" + r.stops.length + " trap stop" + (r.stops.length === 1 ? "" : "s") + "</span><span>" + r.offs.length + " offload" + (r.offs.length === 1 ? "" : "s") + "</span><span>" + gal + " gal removed</span><span>Finished " + esc(fmtDT(r.finished)) + "</span></div>" +
+      '<div class="row">' + (nm ? '<span class="tag no">' + nm + " not checked</span>" : '<span class="tag ok">All items checked</span>') +
+      (r.exported.pdf ? '<span class="tag ok">PDF downloaded</span>' : "") + (r.exported.csv ? '<span class="tag ok">In a spreadsheet export</span>' : "") +
+      (!r.exported.pdf && !r.exported.csv ? '<span class="tag no">Not downloaded</span>' : "") + "</div></div>";
+  });
+  return h;
+}
+
+// ---------- events ----------
+document.addEventListener("click", async e => {
+  const go = e.target.closest("[data-go]");
+  if (go) { view = go.dataset.go === "records" ? "records" : "shift"; render(); return; }
+  const b = e.target.closest("[data-act]"); if (!b) return;
+  const a = b.dataset.act, s = S.current;
+  if (a === "start") { S.current = newShift(); save(); render(); }
+  else if (a === "addstop") { s.stops.push({f: {arrive: nowTime()}, c: {}}); save(); render(); scrollToCard("stops." + (s.stops.length - 1)); }
+  else if (a === "addoff") { s.offs.push({f: {time: nowTime()}, c: {}}); save(); render(); scrollToCard("offs." + (s.offs.length - 1)); }
+  else if (a === "rm") {
+    e.preventDefault();
+    const what = b.dataset.what, i = +b.dataset.i;
+    if (await ask("Remove " + (what === "stops" ? "trap stop " : "offload ") + (i + 1) + " and everything entered for it?", "Remove")) { s[what].splice(i, 1); save(); render(); }
+  }
+  else if (a === "discard") { if (await ask("Discard this whole shift? Nothing from it will be kept.", "Discard")) { S.current = null; save(); render(); } }
+  else if (a === "finish") { view = "finish"; render(); }
+  else if (a === "back") { view = "shift"; render(); }
+  else if (a === "sigclear") initSig();
+  else if (a === "save") {
+    if (!sigDirty) { toast("Sign in the box first."); return; }
+    s.sig = $("#sig").toDataURL("image/png"); s.finished = new Date().toISOString();
+    S.records.push(s); S.current = null; save(); view = "records"; render(); toast("Shift saved on this tablet.");
+  }
+  else if (a === "pdf") { const r = S.records.find(x => x.id === b.dataset.id); if (r) { makePDF(r); r.exported.pdf = true; save(); render(); } }
+  else if (a === "csv") { makeCSV(S.records); S.records.forEach(r => r.exported.csv = true); save(); render(); }
+  else if (a === "clear") {
+    const n = S.records.filter(r => r.exported.pdf || r.exported.csv).length;
+    if (await ask("Delete " + n + " downloaded shift record" + (n > 1 ? "s" : "") + " from this tablet? Make sure the files are saved first. This cannot be undone.", "Delete")) {
+      S.records = S.records.filter(r => !(r.exported.pdf || r.exported.csv)); save(); render(); toast("Downloaded records cleared.");
+    }
+  }
+});
+function scrollToCard(id) { const el = document.querySelector('[data-card="' + id + '"]'); if (el) el.scrollIntoView({behavior: "smooth", block: "start"}); }
+function onEdit(e) {
+  const p = e.target.dataset && e.target.dataset.path; if (!p || !S.current) return;
+  const parts = p.split("."), key = parts.pop(), kind = parts.pop(), base = parts.join(".");
+  const obj = base ? getObj(base) : S.current;
+  const bucket = kind === "c" ? obj.c : obj.f;
+  if (kind === "c") { if (e.target.checked) bucket[key] = true; else delete bucket[key]; }
+  else bucket[key] = e.target.value;
+  if (e.type === "change") save(); else saveSoon();
+  // live updates without re-rendering
+  const cardId = base || "pre";
+  if (kind === "c") {
+    const list = cardId === "pre" ? PRE : cardId === "eod" ? EOD : cardId.startsWith("stops") ? STOP : OFF;
+    const [d, n] = count(list, obj.c), el = document.querySelector('[data-prog="' + cardId + '"]');
+    if (el) { el.textContent = d + " / " + n; el.classList.toggle("done", d === n); }
+  }
+  const gas = document.querySelector('[data-gas="' + base + '"]'); if (gas) gas.innerHTML = gasHTML(obj.f);
+  const fr = document.querySelector('[data-frac="' + base + '"]'); if (fr) fr.innerHTML = fracHTML(obj.f);
+  if (kind === "f" && key === "customer" && base.startsWith("stops")) {
+    const h = document.querySelector('[data-card="' + base + '"] h2'); if (h) h.textContent = "Trap stop " + (+base.split(".")[1] + 1) + (obj.f.customer ? ": " + obj.f.customer : "");
+  }
+}
+document.addEventListener("input", onEdit);
+document.addEventListener("change", onEdit);
+
+// ---------- exports ----------
+function fileSafe(s) { return String(s || "").trim().replace(/[^A-Za-z0-9]+/g, "_").replace(/^_|_$/g, "") || "driver"; }
+function download(blob, name) {
+  const url = URL.createObjectURL(blob), a = document.createElement("a");
+  a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+  toast("Downloaded " + name);
+}
+const ascii = s => String(s == null ? "" : s).replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, "-").replace(/[^\x20-\x7E\xA0-\xFF\n]/g, "");
+function makePDF(r) {
+  if (!window.jspdf) { toast("PDF tool did not load. Use the spreadsheet export."); return; }
+  const doc = new window.jspdf.jsPDF({unit: "pt", format: "letter", compress: true});
+  const M = 46, W = 612 - 2 * M, BOT = 792 - 46; let y = M;
+  const need = h => { if (y + h > BOT) { doc.addPage(); y = M; } };
+  const txt = (t, o) => {
+    o = o || {}; const size = o.size || 10;
+    doc.setFont("helvetica", o.bold ? "bold" : "normal"); doc.setFontSize(size);
+    doc.setTextColor.apply(doc, o.color || [20, 20, 20]);
+    doc.splitTextToSize(ascii(t), W - (o.indent || 0)).forEach(ln => { need(size * 1.35); doc.text(ln, M + (o.indent || 0), y + size); y += size * 1.35; });
+  };
+  const gap = h => { y += h; };
+  const kv = (defs, f) => { defs.forEach(([k, label]) => { const v = f[k]; if (v !== undefined && v !== "") txt(label + ": " + v, {indent: 4}); }); };
+  const checks = (list, c) => list.forEach((g, gi) => {
+    gap(3); txt(g.t, {bold: true, size: 10});
+    g.i.forEach((t, ii) => { const ok = c[gi + "-" + ii]; txt((ok ? "[X]  " : "[  ]  ") + t + (ok ? "" : "   - NOT CHECKED"), {indent: 8, color: ok ? [20, 20, 20] : [180, 30, 25]}); });
+  });
+  const section = t => { gap(10); need(30); doc.setDrawColor(58, 169, 21); doc.setLineWidth(1.5); doc.line(M, y, M + W, y); gap(6); txt(t, {bold: true, size: 13}); };
+  txt("AmeriPro Environmental Services", {bold: true, size: 15});
+  txt("Vacuum Pump Truck Shift Record", {size: 12});
+  gap(4);
+  txt("Shift: " + fmtDT(r.started) + " to " + fmtDT(r.finished), {size: 10});
+  kv(F_SHIFT, r.f);
+  section("Pre-trip inspection"); checks(PRE, r.pre.c);
+  r.stops.forEach((st, i) => {
+    section("Trap stop " + (i + 1) + (st.f.customer ? ": " + st.f.customer : ""));
+    kv(F_STOP, st.f); const g = gasLevel(st.f);
+    if (g) txt(g === "red" ? "Gas reading at or above the stop-work level." : "H2S at or above 10 ppm (caution).", {bold: true, color: [180, 30, 25], indent: 4});
+    checks(STOP, st.c);
+  });
+  r.offs.forEach((of, i) => { section("Frac tank offload " + (i + 1)); kv(F_OFF, of.f); checks(OFF, of.c); });
+  section("End of day"); kv(F_EOD, r.eod.f); checks(EOD, r.eod.c);
+  section("Driver signature");
+  txt("I completed this shift following the pump truck SOP. Items marked NOT CHECKED were not done or not checked.", {size: 9});
+  if (r.sig) { need(90); doc.addImage(r.sig, "PNG", M, y + 4, 240, 80, undefined, "FAST"); y += 90; }
+  txt((r.f.driver || "") + "   " + fmtDT(r.finished), {size: 10});
+  const n = doc.getNumberOfPages();
+  for (let p = 1; p <= n; p++) { doc.setPage(p); doc.setFontSize(8); doc.setTextColor(120, 120, 120); doc.text(ascii("AmeriPro pump truck shift record - " + (r.f.driver || "") + " - " + fmtDate(r.started) + " - page " + p + " of " + n), M, 792 - 24); }
+  download(doc.output("blob"), "AmeriPro_Shift_" + fmtDate(r.started) + "_" + fileSafe(r.f.driver) + ".pdf");
+}
+function makeCSV(recs) {
+  const cols = ["shift_start","shift_end","driver","truck","odometer_start","odometer_end","section","number","customer","address","time","trap_size_gal","h2s_ppm","lel_pct","o2_pct","gallons","frac_before_gal","frac_after_gal","method","max_psi","items_checked","items_total","not_checked","notes"];
+  const rows = [cols];
+  const q = v => { const s = String(v == null ? "" : v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  recs.slice().sort((a, b) => a.started.localeCompare(b.started)).forEach(r => {
+    const base = {shift_start: fmtDT(r.started), shift_end: fmtDT(r.finished), driver: r.f.driver, truck: r.f.truck, odometer_start: r.f.odoStart, odometer_end: r.eod.f.odoEnd};
+    const push = (section, num, list, c, extra) => { const [d, n] = count(list, c); rows.push(cols.map(k => ({...base, section, number: num, items_checked: d, items_total: n, not_checked: missed(list, c).join("; "), ...extra})[k])); };
+    push("Pre-trip", "", PRE, r.pre.c, {});
+    r.stops.forEach((s, i) => push("Trap stop", i + 1, STOP, s.c, {customer: s.f.customer, address: s.f.address, time: s.f.arrive, trap_size_gal: s.f.trapSize, h2s_ppm: s.f.h2s, lel_pct: s.f.lel, o2_pct: s.f.o2, gallons: s.f.gallons, notes: [s.f.signer ? "Manifest signed by " + s.f.signer : "", s.f.notes].filter(Boolean).join(". ")}));
+    r.offs.forEach((o, i) => push("Offload", i + 1, OFF, o.c, {time: o.f.time, h2s_ppm: o.f.h2s, gallons: o.f.offloaded, frac_before_gal: o.f.fracBefore, frac_after_gal: o.f.fracAfter, method: o.f.method, max_psi: o.f.psi, notes: o.f.notes}));
+    push("End of day", "", EOD, r.eod.c, {notes: r.eod.f.defects});
+  });
+  const csv = "﻿" + rows.map(r => r.map(q).join(",")).join("\r\n");
+  const d = new Date();
+  download(new Blob([csv], {type: "text/csv"}), "AmeriPro_Shift_Records_" + fmtDate(d.toISOString()) + ".csv");
+}
+
+// ---------- start ----------
+render();
+window.addEventListener("beforeunload", save);
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+</body>
+</html>
