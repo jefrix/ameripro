@@ -54,8 +54,8 @@ For reference: OSHA's general-industry limit for H2S is a 20 ppm ceiling, and 10
 | Slips on grease | Slip-resistant boots, absorbent and degreaser on hand, clean as you go |
 | Traffic in lots and drive-throughs | Hi-vis vest, cones behind and beside the truck, spotter when backing |
 | Hose whip or a blown fitting | Cam-locks seated and pinned, hoses checked for cuts and soft spots, never pressurize a damaged hose |
-| Tank over-pressure when offloading | Stay under the tank's rated pressure, keep the relief valve working, never sit on a pressurized tank |
-| Hot pump and exhaust | Gloves; keep hands off the pump body and the exhaust silencer |
+| Tank over-pressure when offloading | Never exceed 15 psi in the tank, which is not a pressure vessel; keep the pressure relief valve working (normally set at 10 psi); never sit on a pressurized tank |
+| Hot pump and exhaust | Gloves; keep hands off the pump body and the oil-catch muffler. Do not stand beside the muffler outlet or a valve being opened while loading or unloading: sewer gas vents there and settles low |
 | Rotating PTO and driveline | No loose clothing; guards in place; never reach in with the PTO engaged |
 | Biological contamination | Nitrile under work gloves, no eating or smoking until hands are washed, first-aid kit and eyewash on the truck |
 
@@ -87,11 +87,11 @@ The truck does not leave the yard until the DOT pre-trip and the vacuum-system c
 
 ### Vacuum system
 
-- [ ] Vane-oil reservoir (white bottle beside the pump) filled to the line with the oil the pump maker specifies
-- [ ] Both moisture traps drained through their bottom drains; lids seated and wing nuts snug
+- [ ] Vane-oil reservoir (white bottle beside the pump) filled to the line with the oil the pump maker specifies (ISO 150 grade for Jurop PNR-series pumps; confirm on the pump tag)
+- [ ] Both moisture traps and the oil-catch muffler drained; lids seated and wing nuts snug. Never open a trap drain with vacuum on the tank. If nothing comes out, check the drain for a blockage instead of assuming it is empty
 - [ ] Primary shutoff (float) in the tank moves freely and is clean; check through the top manway with the tank empty and vented
 - [ ] Vacuum gauge on the lower trap reads zero with the system vented
-- [ ] Pressure relief valve and vacuum relief valve are free and not painted or greased over
+- [ ] Pressure relief valve and vacuum relief valve are free and not painted or greased over. Typical settings: pressure relief 10 psi; vacuum relief about 18 in. Hg for an air-cooled pump, 22 in. Hg for a liquid-cooled pump (confirm in the Jurop manual)
 - [ ] Rear and side valves open and close fully; caps and gaskets present; cam-lock gaskets not cracked
 - [ ] Sight glasses on the rear head are clean and not cracked
 - [ ] Suction hoses: no cuts, kinks or crushed sections; cam-lock arms close and lock
@@ -126,15 +126,15 @@ The trap is pumped completely. Pull out the floating grease cap, the water layer
 4. Connect the suction hose to the rear valve with the cam-lock. Close both arms and pin or tie them. Lay the hose without kinks or sharp bends.
 5. Confirm all tank valves are **closed**, except the one the hose is on, which also stays closed for now. The top manway must be clamped shut.
 6. In the cab, with the engine idling, the parking brake set and the transmission in neutral, engage the PTO with the dash switch. Engage only at idle.
-7. At the pump, set the 4-way selector lever to **VACUUM**. Bring the engine to the operating RPM set by the pump maker or the shop. Write that RPM here: ______.
-8. Watch the gauge on the moisture trap. Let the tank build vacuum with the valve still closed.
+7. At the pump, set the 4-way selector lever to **VACUUM**. Bring the engine to the pump's operating RPM, shown on the dash label, the pump housing or the Jurop manual. Never over-speed or under-speed the pump. Write that RPM here: ______.
+8. Watch the gauge on the moisture trap. Let the tank build to about 15 in. Hg with the valve still closed. That is usually enough to load without straining the pump.
 
 ### Pump
 
 9. Put the wand or hose end into the trap, then slowly open the rear valve. Pull the grease cap first, then the water, then work the solids off the bottom and corners.
 10. The helper stays at the trap and keeps the hose end under the liquid, away from the baffles, tees and outlet pipe. Never put a hand in the trap.
 11. Break up a hardened grease cap with a trap tool or pole. If the customer allows it, a small amount of hot water can be used. Do not add chemicals.
-12. Watch the rear sight glasses for the tank level. **Stop at about 90% full.** Never rely on the primary float shutoff as a level gauge.
+12. Watch the rear sight glasses for the tank level. **Stop at about 90% full.** Never rely on the primary float shutoff as a level gauge. If the pump's sound suddenly changes, a shutoff has closed: stop the pump at once, because it overheats if left running.
 13. If the vacuum gauge jumps high and flow stops, the hose is plugged. Close the rear valve, then clear the plug by vacuum-and-release or by tapping the hose. Never point an open hose end at anyone.
 14. If the pump sound changes, it smokes, or liquid shows in the moisture trap, stop and go to Section 9.
 
@@ -189,7 +189,7 @@ Offload by gravity whenever the head height allows. Use low tank pressure only t
 ### Offload
 
 10. **Gravity:** with the 4-way lever in neutral and the top vent cracked or the manway clamps loosened one notch, let the load drain. Watch the rear sight glasses.
-11. **Pressure assist (only if needed):** close the truck's vent and manway. Engage the PTO at idle and set the 4-way lever to **PRESSURE**. Bring the engine up slowly while watching the gauge. Do not exceed the relief-valve setting or the company maximum of ____ psi (fill in from the tank data plate).
+11. **Pressure assist (only if needed):** close the truck's vent and manway. Engage the PTO at idle and set the 4-way lever to **PRESSURE**. Bring the engine up slowly while watching the gauge. Never move the lever between vacuum and pressure while the tank is still under vacuum; it should already be bled to atmosphere from step 10. Do not go above the pressure relief setting (normally 10 psi), and never above 15 psi.
 12. Watch the hose and both connections the whole time. Stop at once if anything leaks, if the hose stiffens and jumps, or if the frac tank level gauge approaches full.
 13. When the sight glasses show the tank is empty and the hose goes slack, set the lever to neutral and drop to idle. Disengage the PTO.
 
@@ -217,6 +217,15 @@ In any emergency, stop the pump first. Close the valves, move people upwind, the
 
 Report every incident and near miss to the safety officer the same day, even if no one was hurt.
 
+### Pump troubleshooting
+
+| Symptom | Likely causes | What to do |
+| --- | --- | --- |
+| Pump overheating | Low oil, RPM too high, too long at high vacuum, clogged filter or exhaust port, undersized hose | Stop and let it cool; fill oil, drop RPM, lower vacuum, clean filters; use the specified hose size |
+| Pump locked up | Broken vanes (liquid, debris or poor oiling), ice in the pump, damaged drive | Do not force it; thaw and drain if frozen; otherwise tag out for vane or drive repair |
+| Weak vacuum | 4-way lever not fully over, worn vanes, leaking seals, gaskets or check valve, clogged float or filter | Seat the lever against its stop; soap-test the seals in pressure mode; clean the float and filters |
+| Blue smoke or high oil use | Oil flow set too high or worn oil pump | Adjust the oiler to the Jurop drip rate; have the oil pump checked |
+
 **Emergency numbers:** 911 · Georgia EPD (800) 241-4113 · National Response Center (800) 424-8802 · Supervisor ______ · Safety officer ______
 
 ## 10. Post-trip, maintenance and records
@@ -227,7 +236,7 @@ End each day with an empty or logged tank, clean equipment, a completed DVIR, an
 
 - [ ] Tank offloaded, or the level recorded if it is held overnight; never park a loaded truck under pressure
 - [ ] Hoses rinsed, drained and stowed; cam-lock caps on
-- [ ] Moisture traps drained; vane-oil level checked
+- [ ] Moisture traps and oil-catch muffler drained; vane-oil level checked; pump flushed if it has a flushing kit. If you ran above 15 in. Hg or water showed in the muffler, dry the pump: tank empty, one valve open, run on vacuum for 2–5 minutes
 - [ ] Truck exterior and valves rinsed; spill kit restocked
 - [ ] Post-trip DVIR completed and signed
 - [ ] Manifests and frac tank log filed
@@ -238,14 +247,26 @@ Fill in intervals from the Jurop pump manual and the tank maker's manual.
 
 | Item | Interval |
 | --- | --- |
-| Drain moisture traps | Daily |
+| Drain moisture traps and oil-catch muffler | Daily (muffler twice a day on heavy days) |
 | Check vane-oil reservoir | Daily |
-| Clean and test primary float shutoff | Weekly |
+| Flush the pump (if it has a flushing kit) | End of each day |
+| Grease pump front bearing (if it has a fitting; 1–2 pumps only) | Daily or every 4 hours of pumping |
+| Clean final filter (if equipped) | Weekly; daily when the load is linty |
+| Grease PTO driveline U-joints and slip shaft | Weekly; daily on salted winter roads |
+| Check gearbox oil, EP 80/90 (if equipped) | Weekly |
+| Inspect hoses, gaskets, cam-lock caps and wing nuts | Weekly |
+| Inspect the tank inside and out through the manways (from outside only) | Weekly |
+| Clean primary float and moisture-trap ball seats; check fasteners | Every 2 weeks, and any time liquid shows in a trap |
 | Test pressure and vacuum relief valves | Monthly |
-| Inspect and replace pump vanes | Per Jurop manual (hours) |
-| Inspect hoses, gaskets and cam-locks | Weekly |
+| Check tank spring mounts | Monthly |
+| Clean pump interior | Every 3 months |
+| Check pump vane wear (replace past 1/4 in. wear) | Per Jurop manual |
 | Gas monitor bump test / full calibration | Daily / per maker |
+| Wheel nut torque check: 450–500 lb-ft dry on 10-stud disc wheels | Every chassis M1; recheck 50–100 miles after any wheel is installed |
+| Chassis service, Western Star Schedule I (severe service) | M1 every 1,000 mi or 100 h; M2 every 5,000 mi or 500 h; M3 every 10,000 mi or 1,000 h; M4 every 20,000 mi or 2,000 h |
 | DOT annual inspection | Every 12 months (next: June 2027) |
+
+The truck runs short city routes, so it falls under Western Star's Schedule I (severe service). Tank and pump intervals come from general vacuum-tanker manuals (KeeVac, Pik Rite); where the U.S. Tank or Jurop manuals differ, theirs govern.
 
 ### Records kept
 
