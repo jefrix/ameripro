@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AmeriPro Vacuum Truck: 3D Model</title>
+<link rel="icon" href="../favicon.ico" type="image/x-icon">
+<style>
+  :root { --ink:#eef1ef; --muted:#aab3ae; --line:#4a5352; --green:#5ed43a; --panel:#1e2425e8; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; height:100%; background:#3a4144; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); overflow:hidden; }
+  #app { position:fixed; inset:0; }
+  canvas { display:block; }
+  header { position:fixed; top:14px; left:14px; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:12px 14px; max-width:330px; backdrop-filter: blur(6px); }
+  header h1 { font-size:15px; margin:0 0 4px; }
+  header p { font-size:12px; margin:0; color:var(--muted); line-height:1.4; }
+  .btns { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+  button, .btnlink { font:inherit; font-size:12px; padding:6px 10px; border-radius:7px; border:1px solid var(--line); background:#2b3233; cursor:pointer; color:var(--ink); text-decoration:none; display:inline-block; }
+  button:hover, .btnlink:hover { border-color:#8fa39a; }
+  button.primary, .btnlink.primary { background:#45c41f; color:#0f1a0c; border-color:#45c41f; font-weight:600; }
+  button.on { background:#2f4a26; border-color:#5ed43a; }
+  #info { position:fixed; right:14px; top:14px; width:300px; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px; display:none; backdrop-filter: blur(6px); }
+  #info h2 { font-size:14px; margin:0 0 6px; }
+  #info p { font-size:12.5px; margin:0 0 8px; line-height:1.45; color:#dfe4e1; }
+  #info .sop { font-size:11.5px; color:var(--muted); }
+  #info .x { position:absolute; right:8px; top:6px; border:0; background:none; font-size:16px; color:var(--ink); }
+  .tag { position:absolute; transform:translate(-50%,-50%); width:22px; height:22px; border-radius:50%; background:#f4f5f2; color:#1d2321; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; cursor:pointer; border:2px solid #1d2321; box-shadow:0 1px 4px #0004; user-select:none; }
+  .tag:hover, .tag.sel { background:#45c41f; }
+  #tags { position:fixed; inset:0; pointer-events:none; }
+  #tags .tag { pointer-events:auto; }
+  #tags.hidden { display:none; }
+  footer { position:fixed; left:14px; bottom:12px; font-size:11px; color:var(--muted); }
+  body.embed header p, body.embed footer { display:none; }
+  body.embed header { top:10px; left:10px; padding:8px 10px; }
+  body.embed header h1 { font-size:13px; }
+</style>
+</head>
+<body>
+<script>if (new URLSearchParams(location.search).has('embed')) document.body.classList.add('embed');</script>
+<div id="app"></div>
+<div id="tags"></div>
+<header>
+  <h1>AmeriPro vacuum truck (Western Star 4700)</h1>
+  <p>Drag to orbit, scroll to zoom, right-drag to pan. Click a numbered tag to see what the part does and which SOP step covers it.</p>
+  <div class="btns">
+    <button data-view="front">Front ¾</button>
+    <button data-view="driver">Driver side</button>
+    <button data-view="rear">Rear</button>
+    <button data-view="pump">Pump</button>
+    <button id="tagBtn" class="on">Tags</button>
+    <button id="spinBtn">Turntable</button>
+    <a class="btnlink primary" href="AmeriPro_VacTruck.glb" download>Download .glb</a>
+      </div>
+</header>
+<div id="info"><button class="x" id="closeInfo">×</button><h2></h2><p class="desc"></p><p class="sop"></p></div>
+<footer>Procedural model built from site photos · approximate proportions · units in meters</footer>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+// ---------- renderer / scene ----------
+const app = document.getElementById('app');
+const renderer = new THREE.WebGLRenderer({ antialias:true, preserveDrawingBuffer:true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+app.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x3a4144);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+const camera = new THREE.PerspectiveCamera(35, innerWidth/innerHeight, 0.1, 200);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.maxPolarAngle = Math.PI * 0.495;
+controls.minDistance = 3; controls.maxDistance = 40;
+
+const sun = new THREE.DirectionalLight(0xffffff, 2.2);
+sun.position.set(8, 14, 10);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left:-9, right:9, top:9, bottom:-9, near:1, far:40 });
+scene.add(sun, new THREE.HemisphereLight(0xffffff, 0x8a8f8c, 0.6));
+
+const ground = new THREE.Mesh(new THREE.CircleGeometry(30, 64), new THREE.MeshStandardMaterial({ color:0x3f4544, roughness:0.95 }));
+ground.rotation.x = -Math.PI/2; ground.receiveShadow = true; ground.name = 'Ground';
+scene.add(ground);
+
+// ---------- materials ----------
+const M = {
+  white:  new THREE.MeshStandardMaterial({ color:0xf4f5f2, roughness:0.35, metalness:0.05, name:'Paint_White' }),
+  green:  new THREE.MeshStandardMaterial({ color:0x45c41f, roughness:0.3, metalness:0.05, name:'Paint_Green' }),
+  chrome: new THREE.MeshStandardMaterial({ color:0xffffff, roughness:0.08, metalness:1.0, name:'Chrome' }),
+  alum:   new THREE.MeshStandardMaterial({ color:0xd5d8da, roughness:0.35, metalness:0.9, name:'Aluminum' }),
+  black:  new THREE.MeshStandardMaterial({ color:0x1b1c1c, roughness:0.6, metalness:0.2, name:'Black_Steel' }),
+  rubber: new THREE.MeshStandardMaterial({ color:0x161616, roughness:0.9, name:'Rubber' }),
+  glass:  new THREE.MeshStandardMaterial({ color:0x26333a, roughness:0.05, metalness:0.6, transparent:true, opacity:0.75, name:'Glass' }),
+  hose:   new THREE.MeshStandardMaterial({ color:0x2f6f2a, roughness:0.55, name:'Hose_Green' }),
+  hoseDk: new THREE.MeshStandardMaterial({ color:0x1e2a1e, roughness:0.6, name:'Hose_Dark' }),
+  brass:  new THREE.MeshStandardMaterial({ color:0xc59a3c, roughness:0.3, metalness:0.9, name:'Brass' }),
+  red:    new THREE.MeshStandardMaterial({ color:0xc8231c, roughness:0.4, name:'Red' }),
+  amber:  new THREE.MeshStandardMaterial({ color:0xff9a1a, roughness:0.3, emissive:0x552200, name:'Amber_Lens' }),
+  lens:   new THREE.MeshStandardMaterial({ color:0xffffff, roughness:0.1, emissive:0x777777, name:'Headlight' }),
+  plastic:new THREE.MeshStandardMaterial({ color:0xf2ecd8, roughness:0.5, transparent:true, opacity:0.92, name:'Oil_Reservoir' }),
+  flap:   new THREE.MeshStandardMaterial({ color:0xf7f7f7, roughness:0.7, name:'Mudflap' }),
+};
+
+const truck = new THREE.Group(); truck.name = 'AmeriPro_VacTruck';
+scene.add(truck);
+
+function add(mesh, parent = truck, name) {
+  mesh.castShadow = true; mesh.receiveShadow = true;
+  if (name) mesh.name = name;
+  parent.add(mesh); return mesh;
+}
+function box(w, h, d, mat, x, y, z, name, parent) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); return add(m, parent, name);
+}
+function rbox(w, h, d, r, mat, x, y, z, name, parent) {
+  const m = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 3, r), mat); m.position.set(x, y, z); return add(m, parent, name);
+}
+// cylinder along X
+function cylX(r, len, mat, x, y, z, name, parent, seg = 32) {
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, seg), mat);
+  m.rotation.z = Math.PI/2; m.position.set(x, y, z); return add(m, parent, name);
+}
+// cylinder along Z
+function cylZ(r, len, mat, x, y, z, name, parent, seg = 32) {
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, seg), mat);
+  m.rotation.x = Math.PI/2; m.position.set(x, y, z); return add(m, parent, name);
+}
+function cylY(r, len, mat, x, y, z, name, parent, seg = 32) {
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, seg), mat);
+  m.position.set(x, y, z); return add(m, parent, name);
+}
+function tube(points, r, mat, name, parent) {
+  const curve = new THREE.CatmullRomCurve3(points.map(p => new THREE.Vector3(...p)));
+  return add(new THREE.Mesh(new THREE.TubeGeometry(curve, 120, r, 12, false), mat), parent, name);
+}
+
+// diamond-plate texture
+function diamondTex() {
+  const c = document.createElement('canvas'); c.width = c.height = 128;
+  const g = c.getContext('2d');
+  g.fillStyle = '#c9cdd0'; g.fillRect(0,0,128,128);
+  g.strokeStyle = '#f2f4f5'; g.lineWidth = 5; g.lineCap = 'round';
+  for (let y = 0; y < 128; y += 32) for (let x = 0; x < 128; x += 32) {
+    const o = (y/32) % 2 ? 16 : 0;
+    g.beginPath(); g.moveTo(x+o+6, y+20); g.lineTo(x+o+20, y+8); g.stroke();
+  }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+const dTex = diamondTex();
+function diamondMat(rx, ry) {
+  const t = dTex.clone(); t.needsUpdate = true; t.repeat.set(rx, ry);
+  return new THREE.MeshStandardMaterial({ map:t, metalness:0.85, roughness:0.3, name:'DiamondPlate' });
+}
+
+// text texture for decals
+function textTex(w, h, draw) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const g = c.getContext('2d');
+  g.fillStyle = '#45c41f'; g.fillRect(0, 0, w, h);
+  draw(g, w, h);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  return t;
+}
+function fit(g, text, x, y, maxW, weight, size, family) {
+  let sz = size; g.font = `${weight} ${sz}px ${family}`;
+  while (g.measureText(text).width > maxW && sz > 10) { sz -= 2; g.font = `${weight} ${sz}px ${family}`; }
+  g.fillText(text, x, y); return g.measureText(text).width;
+}
+function drawTankSide(g, w, h) {
+  g.fillStyle = '#ffffff'; g.strokeStyle = '#ffffff';
+  const serif = 'Georgia, "Times New Roman", serif', sans = 'Helvetica, Arial, sans-serif';
+  const wA = fit(g, 'AmeriPro', 140, 390, 1300, '500', 320, serif);
+  g.lineWidth = 10; g.strokeRect(140, 440, wA, 140);
+  fit(g, 'ENVIRONMENTAL SERVICES', 170, 545, wA - 60, '300', 110, sans);
+  fit(g, 'Grease Trap • Restaurant • Hood Cleaning Services', 140, 740, 1760, 'italic 600', 100, serif);
+  fit(g, 'FOG 500-896', 1600, 170, 380, 'italic 500', 72, sans);
+}
+function drawTankSideOld(g, w, h) {
+  g.fillStyle = '#ffffff'; g.strokeStyle = '#ffffff';
+  g.textBaseline = 'alphabetic';
+  g.font = '500 300px Georgia, "Times New Roman", serif';
+  g.fillText('AmeriPro', 130, 400);
+  g.lineWidth = 10; g.strokeRect(130, 450, 1450, 150);
+  g.font = '300 118px Helvetica, Arial, sans-serif';
+  g.fillText('ENVIRONMENTAL SERVICES', 165, 565);
+  g.font = 'italic 600 96px Georgia, serif';
+  g.fillText('Grease Trap • Restaurant • Hood Cleaning Services', 140, 760);
+  g.font = 'italic 500 70px Helvetica, Arial, sans-serif';
+  g.fillText('FOG 500-896', 1720, 170);
+  // recycle mark
+  g.lineWidth = 14; g.beginPath(); g.arc(1500, 290, 70, 0.3, Math.PI*1.9); g.stroke();
+}
+
+// curved decal on a cylinder along X. uDir: +1 text runs toward -X (rear), -1 toward +X
+function curvedDecal(tex, x0, x1, angCenter, angSpan, r, cy, uDir, name) {
+  const nx = 40, na = 16, pos = [], uv = [], idx = [];
+  for (let j = 0; j <= na; j++) {
+    const a = angCenter - angSpan/2 + angSpan * j/na; // angle in YZ plane; a measured from +Y toward ±Z
+    for (let i = 0; i <= nx; i++) {
+      const x = x0 + (x1 - x0) * i/nx;
+      pos.push(x, cy + r*Math.cos(a), r*Math.sin(a));
+      const u = uDir > 0 ? i/nx : 1 - i/nx;
+      uv.push(u, uDir > 0 ? j/na : 1 - j/na);
+    }
+  }
+  for (let j = 0; j < na; j++) for (let i = 0; i < nx; i++) {
+    const a = j*(nx+1)+i, b = a+1, c = a+nx+1, d = c+1;
+    idx.push(a, c, b, b, c, d);
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  geo.setIndex(idx); geo.computeVertexNormals();
+  const mat = new THREE.MeshStandardMaterial({ map:tex, roughness:0.3, side:THREE.DoubleSide, name:'Decal_'+name, polygonOffset:true, polygonOffsetFactor:-2 });
+  return add(new THREE.Mesh(geo, mat), truck, name);
+}
+
+// ---------- wheels ----------
+function wheel(x, z, dual, name) {
+  const g = new THREE.Group(); g.name = name; g.position.set(x, 0.52, z);
+  const side = Math.sign(z);
+  const offs = dual ? [0.14, -0.14] : [0];
+  offs.forEach((o, k) => {
+    const tire = new THREE.Mesh(new THREE.TorusGeometry(0.39, 0.13, 16, 48), M.rubber);
+    tire.position.z = o * side; add(tire, g, 'Tire');
+    const tread = cylZ(0.5, 0.27, M.rubber, 0, 0, o*side, 'Tread', g, 48);
+    tread.scale.set(1, 1, 1);
+    if (k === 0) {
+      const rim = cylZ(0.3, 0.29, dual ? M.alum : M.chrome, 0, 0, o*side + 0.005*side, 'Rim', g, 40);
+      const hub = cylZ(0.11, 0.34, M.chrome, 0, 0, o*side + 0.02*side, 'Hub', g, 24);
+    }
+  });
+  truck.add(g); return g;
+}
+
+// ---------- chassis ----------
+// Truck faces +X. Driver side = -Z, passenger = +Z.
+const FRONT = 0;
+// frame rails
+box(10.1, 0.28, 0.12, M.black, -5.15, 0.95, -0.45, 'FrameRail_L');
+box(10.1, 0.28, 0.12, M.black, -5.15, 0.95, 0.45, 'FrameRail_R');
+// front bumper (green)
+rbox(0.32, 0.42, 2.5, 0.05, M.green, -0.16, 0.7, 0, 'Front_Bumper');
+// plate
+box(0.01, 0.15, 0.3, new THREE.MeshStandardMaterial({ color:0xffffff, name:'Plate' }), 0.005, 0.72, -0.55, 'Plate_GEX129');
+
+// hood
+const hood = rbox(1.95, 1.05, 1.55, 0.12, M.white, -1.28, 1.52, 0, 'Hood');
+// grille
+const grille = new THREE.Group(); grille.name = 'Grille'; grille.position.set(-0.28, 1.45, 0); truck.add(grille);
+box(0.06, 0.9, 1.15, M.black, 0, 0, 0, 'Grille_Back', grille);
+for (let i = -6; i <= 6; i++) box(0.08, 0.86, 0.035, M.chrome, 0.03, 0, i*0.085, 'Grille_Bar', grille);
+box(0.09, 0.06, 1.2, M.chrome, 0.03, 0.44, 0, 'Grille_Top', grille);
+box(0.09, 0.06, 1.2, M.chrome, 0.03, -0.44, 0, 'Grille_Bottom', grille);
+// hood emblem (generic chrome badge)
+rbox(0.05, 0.16, 0.3, 0.02, M.chrome, -0.27, 2.02, 0, 'Hood_Badge');
+// fenders (green) with headlights
+[-1, 1].forEach(s => {
+  const f = rbox(1.5, 0.55, 0.42, 0.12, M.green, -1.05, 1.08, s*0.98, s<0?'Fender_L':'Fender_R');
+  rbox(0.08, 0.26, 0.34, 0.03, M.chrome, -0.32, 1.32, s*0.98, 'Headlight_Bezel');
+  box(0.04, 0.2, 0.22, M.lens, -0.28, 1.32, s*1.0, 'Headlight');
+  box(0.04, 0.2, 0.07, M.amber, -0.28, 1.32, s*1.15, 'Turn_Lamp');
+  // hood side vent
+  box(0.5, 0.18, 0.02, M.chrome, -1.6, 1.75, s*0.785, 'Hood_Vent');
+});
+
+// cab
+const cab = rbox(1.75, 2.0, 2.3, 0.14, M.white, -3.05, 2.05, 0, 'Cab');
+box(0.04, 0.72, 2.05, M.glass, -2.17, 2.55, 0, 'Windshield');
+box(0.03, 0.72, 0.04, M.black, -2.15, 2.55, 0, 'Windshield_Divider');
+[-1, 1].forEach(s => {
+  box(0.85, 0.62, 0.04, M.glass, -2.75, 2.55, s*1.16, 'Door_Window');
+  box(0.02, 1.3, 0.02, M.black, -2.3, 1.8, s*1.16, 'Door_Seam');
+  // door decal
+  const t = textTex(512, 256, (g, w, h) => {
+    g.fillStyle = '#f4f5f2'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#1d2321'; g.font = '500 70px Georgia, serif'; g.fillText('AmeriPro', 70, 95);
+    g.strokeStyle = '#1d2321'; g.lineWidth = 3; g.strokeRect(70, 112, 330, 34);
+    g.font = '24px Arial'; g.fillText('ENVIRONMENTAL SERVICES', 95, 138);
+    g.font = 'bold 42px Arial'; g.fillText('478-595-3906', 90, 200);
+    g.font = 'bold 30px Arial'; g.fillText('US DOT 4054157', 140, 245);
+  });
+  const dec = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 0.4), new THREE.MeshStandardMaterial({ map:t, roughness:0.4, name:'Decal_Door' }));
+  dec.position.set(-2.85, 1.65, s*1.162); dec.rotation.y = s > 0 ? 0 : Math.PI; add(dec, truck, 'Door_Decal');
+  // mirrors
+  cylY(0.012, 0.9, M.chrome, -2.05, 2.45, s*1.42, 'Mirror_Arm');
+  rbox(0.12, 0.5, 0.22, 0.04, M.chrome, -2.05, 2.55, s*1.5, 'Mirror');
+  cylX(0.1, 0.04, M.chrome, -1.9, 2.05, s*1.45, 'Convex_Mirror');
+  // steps
+  box(0.5, 0.04, 0.32, diamondMat(2,1), -2.75, 0.62, s*1.15, 'Step_Lower');
+  box(0.5, 0.04, 0.32, diamondMat(2,1), -2.75, 0.95, s*1.15, 'Step_Upper');
+  // grab handle
+  cylY(0.02, 0.9, M.chrome, -2.25, 1.9, s*1.2, 'Grab_Handle');
+});
+// cab roof marker lights
+for (let i = -2; i <= 2; i++) box(0.06, 0.05, 0.12, M.amber, -2.2, 3.06, i*0.42, 'Marker_Lamp');
+rbox(0.2, 0.14, 0.32, 0.03, M.chrome, -2.3, 3.15, 0, 'Roof_Light_Housing');
+cylY(0.01, 1.2, M.black, -2.6, 3.65, 0.7, 'Antenna');
+// fuel tank (passenger side) + battery box (driver side handled by pump)
+cylX(0.32, 1.1, M.alum, -4.4, 0.85, 0.95, 'Fuel_Tank', truck, 40);
+box(0.6, 0.04, 0.32, diamondMat(2,1), -4.0, 0.62, 1.15, 'Fuel_Step');
+
+// ---------- body deck & tank ----------
+const DECK_Y = 1.32, TANK_R = 1.0, TANK_Y = DECK_Y + TANK_R + 0.05, TX0 = -4.05, TX1 = -9.75;
+box(5.9, 0.06, 2.45, M.alum, -6.85, DECK_Y - 0.03, 0, 'Deck');
+// side hose trays (diamond plate)
+[-1, 1].forEach(s => {
+  box(4.9, 0.32, 0.03, diamondMat(18, 1), -7.25, DECK_Y + 0.13, s*1.235, 'HoseTray_Side');
+  box(4.9, 0.04, 0.03, M.alum, -7.25, DECK_Y + 0.3, s*1.235, 'HoseTray_Lip');
+});
+// tank saddles
+[-4.6, -6.6, -8.6].forEach((x, i) => box(0.12, 0.3, 1.7, M.black, x, DECK_Y + 0.12, 0, 'Tank_Saddle_'+i));
+// tank shell
+const shell = cylX(TANK_R, TX0 - TX1, M.green, (TX0+TX1)/2, TANK_Y, 0, 'Tank_Shell', truck, 64);
+// front head (dished)
+const fhead = new THREE.Mesh(new THREE.SphereGeometry(TANK_R, 48, 16, 0, Math.PI*2, 0, Math.PI/2), M.green);
+fhead.scale.set(1, 0.22, 1); fhead.rotation.z = -Math.PI/2; fhead.position.set(TX0, TANK_Y, 0); add(fhead, truck, 'Tank_Front_Head');
+// rear head (flat with rim) + clean-out door
+const rearHead = cylX(TANK_R + 0.02, 0.08, M.green, TX1 - 0.04, TANK_Y, 0, 'Tank_Rear_Head', truck, 64);
+const door = cylX(0.46, 0.1, M.green, TX1 - 0.12, TANK_Y - 0.36, 0, 'Rear_Cleanout_Door', truck, 48);
+cylX(0.49, 0.04, M.black, TX1 - 0.1, TANK_Y - 0.36, 0, 'Door_Gasket', truck, 48);
+for (let k = 0; k < 8; k++) {
+  const a = k/8 * Math.PI*2;
+  const clamp = box(0.14, 0.05, 0.12, M.green, TX1 - 0.17, TANK_Y - 0.36 + 0.5*Math.cos(a), 0.5*Math.sin(a), 'Door_Clamp');
+  clamp.rotation.x = -a;
+}
+// door hinge
+box(0.12, 0.2, 0.12, M.green, TX1 - 0.12, TANK_Y - 0.36, 0.56, 'Door_Hinge');
+// sight glasses on rear head
+[[0.7, -0.05], [0.72, 0.3], [-0.72, 0.25]].forEach(([z, dy], i) => {
+  cylX(0.07, 0.07, M.brass, TX1 - 0.1, TANK_Y + dy, z, 'Sight_Glass_' + i, truck, 24);
+  cylX(0.045, 0.08, M.glass, TX1 - 0.11, TANK_Y + dy, z, 'Sight_Glass_Lens', truck, 24);
+});
+// rear decal
+const rearTex = textTex(1024, 360, (g, w, h) => {
+  g.fillStyle = '#fff'; g.strokeStyle = '#fff';
+  const wA = fit(g, 'AmeriPro', 160, 165, 700, '500', 160, 'Georgia, serif');
+  g.lineWidth = 5; g.strokeRect(160, 190, wA, 72);
+  fit(g, 'ENVIRONMENTAL SERVICES', 180, 245, wA - 40, '300', 56, 'Arial, sans-serif');
+  fit(g, 'Grease Trap • Restaurant • Hood Cleaning Services', 90, 330, 850, 'italic 600', 44, 'Georgia, serif');
+});
+const rearDecal = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 0.457), new THREE.MeshStandardMaterial({ map:rearTex, roughness:0.3, name:'Decal_Rear', polygonOffset:true, polygonOffsetFactor:-2 }));
+rearDecal.rotation.y = -Math.PI/2; rearDecal.position.set(TX1 - 0.081, TANK_Y + 0.6, 0); add(rearDecal, truck, 'Rear_Decal');
+// side decals
+const sideTex = textTex(2048, 820, drawTankSide);
+const span = 1.05;
+curvedDecal(sideTex, TX0 - 0.45, TX1 + 0.3, -Math.PI/2 + 0.12, span, TANK_R + 0.004, TANK_Y, 1, 'Tank_Decal_Driver');
+curvedDecal(sideTex, TX0 - 0.45, TX1 + 0.3, Math.PI/2 - 0.12, span, TANK_R + 0.004, TANK_Y, -1, 'Tank_Decal_Passenger');
+
+// top manway + vents
+cylY(0.32, 0.25, M.green, -4.75, TANK_Y + TANK_R + 0.08, 0, 'Top_Manway', truck, 32);
+cylY(0.34, 0.05, M.green, -4.75, TANK_Y + TANK_R + 0.22, 0, 'Manway_Lid', truck, 32);
+for (let k = 0; k < 4; k++) {
+  const a = k/4*Math.PI*2 + 0.4;
+  cylY(0.025, 0.14, M.green, -4.75 + 0.36*Math.cos(a), TANK_Y + TANK_R + 0.3, 0.36*Math.sin(a), 'Manway_Wing_Nut');
+}
+// relief valves near front top
+cylY(0.07, 0.22, M.green, -5.5, TANK_Y + TANK_R + 0.06, 0.25, 'Pressure_Relief_Valve', truck, 20);
+cylY(0.06, 0.18, M.green, -5.5, TANK_Y + TANK_R + 0.05, -0.25, 'Vacuum_Relief_Valve', truck, 20);
+// ladder (front of tank, passenger side)
+[-0.08, 0.32].forEach(o => tube([[-5.3+o, DECK_Y+0.05, 1.18], [-5.3+o, TANK_Y+0.5, 1.02], [-5.3+o, TANK_Y+0.9, 0.55]], 0.025, M.green, 'Ladder_Rail'));
+for (let k = 1; k < 5; k++) {
+  const y = DECK_Y + k*0.3;
+  cylX(0.018, 0.4, M.green, -5.18, y, 1.18 - Math.max(0, (y - TANK_Y - 0.2))*0.6, 'Ladder_Rung');
+}
+// work lights on rear top
+const lightBar = box(0.14, 0.4, 0.9, diamondMat(1,2), TX1 + 0.05, TANK_Y + TANK_R + 0.05, 0, 'Rear_Light_Plate');
+[-0.55, 0.55].forEach(z => {
+  rbox(0.14, 0.18, 0.22, 0.03, M.black, TX1 - 0.05, TANK_Y + TANK_R + 0.32, z, 'Work_Light');
+  box(0.02, 0.13, 0.17, M.lens, TX1 - 0.13, TANK_Y + TANK_R + 0.32, z, 'Work_Light_Lens');
+});
+// rear valve (bottom center) with camlock
+cylX(0.11, 0.35, M.green, TX1 - 0.2, TANK_Y - 0.95, 0, 'Rear_Valve_Body', truck, 24);
+cylX(0.13, 0.12, M.brass, TX1 - 0.4, TANK_Y - 0.95, 0, 'Rear_Valve_Gate', truck, 24);
+cylX(0.09, 0.22, M.alum, TX1 - 0.56, TANK_Y - 0.95, 0, 'Rear_Camlock', truck, 24);
+cylY(0.015, 0.35, M.black, TX1 - 0.4, TANK_Y - 0.75, 0, 'Rear_Valve_Handle');
+// side discharge valve on rear head (passenger)
+cylX(0.08, 0.3, M.green, TX1 - 0.15, TANK_Y - 0.2, -0.85, 'Side_Valve_Body', truck, 20);
+cylX(0.09, 0.1, M.brass, TX1 - 0.32, TANK_Y - 0.2, -0.85, 'Side_Valve_Gate', truck, 20);
+cylX(0.07, 0.15, M.alum, TX1 - 0.43, TANK_Y - 0.2, -0.85, 'Side_Camlock', truck, 20);
+// hose hangers on rear head
+[-0.75, 0.75].forEach(z => box(0.4, 0.06, 0.08, M.green, TX1 - 0.25, TANK_Y + 0.3, z, 'Hose_Hanger'));
+
+// hoses: lying in side trays and draped on rear
+[-1, 1].forEach(s => {
+  tube([[-5.0, DECK_Y+0.12, s*1.08], [-7.0, DECK_Y+0.14, s*1.1], [-9.3, DECK_Y+0.12, s*1.08], [-9.85, TANK_Y+0.05, s*0.95], [-9.95, TANK_Y+0.35, s*0.55]], 0.06, M.hose, 'Suction_Hose');
+  tube([[-5.2, DECK_Y+0.22, s*1.0], [-7.5, DECK_Y+0.25, s*1.02], [-9.4, DECK_Y+0.24, s*1.0], [-9.95, TANK_Y+0.2, s*0.8], [-10.0, TANK_Y+0.4, s*0.3]], 0.055, M.hoseDk, 'Suction_Hose_2');
+});
+// coiled jetter / washdown line on rear hanger
+for (let k = 0; k < 6; k++) {
+  const t = new THREE.Mesh(new THREE.TorusGeometry(0.28 - k*0.01, 0.012, 8, 40), M.alum);
+  t.rotation.y = Math.PI/2; t.scale.set(1, 1.8, 1); t.position.set(TX1 - 0.3, TANK_Y - 0.1, 0.9 + k*0.015); add(t, truck, 'Coiled_Line');
+}
+
+// small engine-driven auxiliary unit on deck (red engine, front passenger side)
+rbox(0.35, 0.32, 0.3, 0.05, M.red, -4.55, DECK_Y + 0.25, -1.0, 'Aux_Engine');
+cylZ(0.08, 0.05, new THREE.MeshStandardMaterial({ color:0xf2d21b, name:'Yellow_Cap' }), -4.55, DECK_Y + 0.25, -1.17, 'Aux_Engine_Cap');
+// side tool box (passenger, behind cab)
+box(0.9, 0.7, 0.55, diamondMat(3, 2), -4.55, DECK_Y + 0.35, 0.95, 'Tool_Box');
+
+// ---------- pump assembly (driver side, behind cab) ----------
+const pump = new THREE.Group(); pump.name = 'Vacuum_Pump_Assembly'; pump.position.set(-4.6, 0, -1.0); truck.add(pump);
+box(1.5, 0.05, 0.5, M.black, 0, 0.42, 0, 'Pump_Mount_Plate', pump);
+// two stacked moisture traps
+const trapLo = cylZ(0.21, 0.42, M.black, 0.55, 0.72, -0.05, 'Moisture_Trap_Secondary', pump, 32);
+const trapHi = cylZ(0.21, 0.42, M.black, 0.55, 1.15, -0.05, 'Moisture_Trap_Primary', pump, 32);
+[0.72, 1.15].forEach(y => {
+  for (let k = 0; k < 4; k++) {
+    const a = k/4*Math.PI*2 + Math.PI/4;
+    cylZ(0.012, 0.12, M.alum, 0.55 + 0.23*Math.cos(a), y + 0.23*Math.sin(a), -0.32, 'Trap_Wing_Bolt', pump, 8);
+  }
+});
+cylZ(0.06, 0.03, M.alum, 0.55, 0.68, -0.27, 'Vacuum_Gauge', pump, 24);
+cylZ(0.05, 0.035, new THREE.MeshStandardMaterial({ color:0xf8f8f8, emissive:0x222222, name:'Gauge_Face' }), 0.55, 0.68, -0.28, 'Gauge_Face', pump, 24);
+cylY(0.03, 0.18, M.brass, 0.78, 0.95, -0.15, 'Trap_Check_Valve', pump, 12);
+// oil reservoir
+rbox(0.14, 0.4, 0.2, 0.03, M.plastic, 0.15, 0.68, -0.1, 'Vane_Oil_Reservoir', pump);
+cylY(0.04, 0.03, M.red, 0.15, 0.9, -0.1, 'Oil_Cap', pump, 16);
+// pump body
+const pbody = cylZ(0.28, 0.4, M.black, -0.25, 0.78, 0, 'Jurop_Vacuum_Pump', pump, 32);
+rbox(0.38, 0.26, 0.42, 0.04, M.black, -0.25, 1.15, 0, 'Pump_4Way_Valve', pump);
+rbox(0.22, 0.24, 0.05, 0.02, M.alum, -0.25, 0.72, -0.24, 'Pump_Cover_Plate', pump);
+cylY(0.015, 0.3, M.black, -0.25, 1.42, 0, 'Pump_Selector_Lever', pump, 8);
+// exhaust oil catch / muffler box
+box(0.5, 0.65, 0.4, M.black, -0.8, 0.8, 0, 'Oil_Catch_Muffler', pump);
+// plumbing: trap to pump, pump to muffler, tank to trap
+tube([[-0.25, 1.28, 0.0], [-0.45, 1.45, -0.1], [-0.8, 1.4, -0.1], [-0.8, 1.13, 0]], 0.07, M.black, 'Pump_Exhaust_Hose', pump);
+tube([[0.55, 1.36, -0.05], [0.4, 1.5, 0.05], [0.0, 1.5, 0.15], [-0.2, 1.3, 0.1]], 0.06, M.black, 'Trap_To_Pump_Line', pump);
+tube([[0.7, 1.15, 0.15], [1.0, 1.25, 0.5], [0.8, 1.55, 0.9], [0.2, 1.62, 1.05]], 0.09, M.hose, 'Tank_To_Trap_Hose', pump);
+// driveline from transmission PTO
+cylX(0.04, 1.2, M.black, -0.2, 0.75, 0.55, 'PTO_Driveshaft', pump, 12);
+
+// rear bumper (ICC bar) + lights + mudflaps
+box(0.12, 0.12, 2.45, M.black, TX1 - 0.65, 0.55, 0, 'Rear_ICC_Bar');
+[-0.95, 0.95].forEach(z => box(0.6, 0.08, 0.08, M.black, TX1 - 0.35, 0.65, z*0.4, 'ICC_Brace'));
+box(0.02, 0.06, 2.4, M.red, TX1 - 0.72, 0.56, 0, 'Reflective_Tape');
+[-1, 1].forEach(s => {
+  box(0.12, 0.14, 0.95, M.alum, TX1 + 0.05, DECK_Y - 0.08, s*0.75, 'Light_Bar');
+  [-0.32, 0, 0.32].forEach((o, i) => cylX(0.05, 0.03, i === 1 ? M.lens : M.red, TX1 - 0.02, DECK_Y - 0.08, s*0.75 + o, 'Tail_Lamp', truck, 20));
+  const flap = box(0.02, 0.75, 0.62, M.flap, TX1 + 0.35, 0.65, s*0.95, 'Mudflap');
+});
+
+// axles + wheels
+const AX = { steer:-1.05, lift:-6.65, drive1:-7.85, drive2:-9.0 };
+wheel(AX.steer, -1.08, false, 'Wheel_Steer_L'); wheel(AX.steer, 1.08, false, 'Wheel_Steer_R');
+[['lift', AX.lift], ['drive1', AX.drive1], ['drive2', AX.drive2]].forEach(([n, x]) => {
+  wheel(x, -0.98, true, `Wheel_${n}_L`); wheel(x, 0.98, true, `Wheel_${n}_R`);
+  cylZ(0.07, 1.9, M.black, x, 0.52, 0, `Axle_${n}`, truck, 16);
+});
+cylZ(0.07, 2.0, M.black, AX.steer, 0.52, 0, 'Axle_steer', truck, 16);
+// lift axle air bags
+[-0.5, 0.5].forEach(z => cylY(0.12, 0.25, M.rubber, AX.lift, 0.78, z, 'Lift_Air_Bag', truck, 20));
+
+// ---------- hotspots ----------
+const spots = [
+  { n:1, name:'Jurop vacuum pump', at:[-4.85, 1.1, -1.25], view:'pump',
+    desc:'Rotary-vane pump that pulls vacuum to load and pressurizes the tank to offload. Driven from the PTO. The selector lever switches vacuum, neutral and pressure.',
+    sop:'SOP §5 steps 6–8 (start vacuum) · §8 step 11 (pressure assist) · §9 (overheating)' },
+  { n:2, name:'Moisture traps (secondary shutoffs)', at:[-4.05, 1.0, -1.4], view:'pump',
+    desc:'Stacked traps catch liquid and foam before they reach the pump. The lower trap carries the vacuum gauge. Drain both every day; liquid in them means the tank was overfilled.',
+    sop:'SOP §3 vacuum checks · §9 tank overfilled · §10 daily maintenance' },
+  { n:3, name:'Vane-oil reservoir', at:[-4.45, 0.95, -1.25], view:'pump',
+    desc:'Feeds oil to the pump vanes. Check and top up every day with the oil the pump maker specifies.',
+    sop:'SOP §3 · §10 maintenance schedule' },
+  { n:4, name:'Rear 4 in. valve & cam-lock', at:[-10.25, 1.45, 0], view:'rear',
+    desc:'Main load and offload connection. Hose cam-lock arms closed and pinned before opening. Capped whenever no hose is connected.',
+    sop:'SOP §5 steps 4, 9, 16–17 · §8 steps 8–9, 14–16' },
+  { n:5, name:'Sight glasses', at:[-9.9, 2.6, 0.62], view:'rear',
+    desc:'Show the tank level from outside. Stop loading at about 90% full. Do not rely on the float shutoff.',
+    sop:'SOP §5 step 12 · §8 steps 10, 13' },
+  { n:6, name:'Rear clean-out door', at:[-9.95, 2.1, -0.5], view:'rear',
+    desc:'Full-diameter door for cleaning out solids. Open it only with the tank empty and vented to zero.',
+    sop:'SOP §10 · never open under pressure or vacuum' },
+  { n:7, name:'Top manway', at:[-4.75, 3.75, 0], view:'front',
+    desc:'Inspection access to the primary float shutoff. Clamped tight before pumping. Can be cracked open to vent for gravity offload.',
+    sop:'SOP §3 · §5 step 5 · §8 steps 10, 14' },
+  { n:8, name:'Pressure & vacuum relief valves', at:[-5.5, 3.6, 0.25], view:'front',
+    desc:'Protect the tank from over-pressure and over-vacuum. Never paint, block or tie them off. Test them monthly.',
+    sop:'SOP §3 · §8 step 11 · §10' },
+  { n:9, name:'Suction hoses', at:[-7.3, 1.55, 1.25], view:'driver',
+    desc:'Stored in the side trays and on the rear hangers. Check for cuts and crushing on pre-trip. Rinse and drain at the end of the day.',
+    sop:'SOP §3 · §5 · §10' },
+  { n:10, name:'Lift (pusher) axle', at:[-6.65, 1.0, -1.25], view:'driver',
+    desc:'Air-lift axle that carries weight when loaded. Lower it before traveling loaded to stay within axle limits.',
+    sop:'SOP §3 · §7' },
+  { n:11, name:'Cab: PTO switch & Allison shifter', at:[-2.05, 2.6, 0], view:'front',
+    desc:'Engage the PTO only at idle with the parking brake set and the transmission in neutral.',
+    sop:'SOP §5 step 6 · §5 step 16 · §8 steps 11, 13' },
+  { n:12, name:'Rear work lights', at:[-9.85, 3.75, 0.55], view:'rear',
+    desc:'Light the hose connections for early-morning and night service.',
+    sop:'SOP §3 lights check' },
+];
+const tagWrap = document.getElementById('tags');
+const info = document.getElementById('info');
+let selected = null;
+spots.forEach(s => {
+  s.v = new THREE.Vector3(...s.at);
+  const el = document.createElement('div'); el.className = 'tag'; el.textContent = s.n; el.title = s.name;
+  el.onclick = () => select(s);
+  tagWrap.appendChild(el); s.el = el;
+});
+function select(s) {
+  if (selected) selected.el.classList.remove('sel');
+  selected = s; s.el.classList.add('sel');
+  info.style.display = 'block';
+  info.querySelector('h2').textContent = `${s.n}. ${s.name}`;
+  info.querySelector('.desc').textContent = s.desc;
+  info.querySelector('.sop').textContent = s.sop;
+  goView(s.view);
+}
+document.getElementById('closeInfo').onclick = () => { info.style.display = 'none'; if (selected) selected.el.classList.remove('sel'); selected = null; };
+
+// ---------- views ----------
+const VIEWS = {
+  front:  { pos:[6.5, 4.2, 9.5],  tgt:[-4.5, 1.6, 0] },
+  driver: { pos:[-5.2, 3.2, -13], tgt:[-5.2, 1.6, 0] },
+  rear:   { pos:[-17, 4.0, 5.5],  tgt:[-8.5, 1.8, 0] },
+  pump:   { pos:[-2.2, 1.6, -4.6], tgt:[-4.5, 1.0, -1.0] },
+};
+let anim = null;
+function goView(k) {
+  const v = VIEWS[k]; if (!v) return;
+  anim = { t:0, p0:camera.position.clone(), t0:controls.target.clone(), p1:new THREE.Vector3(...v.pos), t1:new THREE.Vector3(...v.tgt) };
+}
+camera.position.set(...VIEWS.front.pos); controls.target.set(...VIEWS.front.tgt);
+document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => goView(b.dataset.view));
+const tagBtn = document.getElementById('tagBtn');
+tagBtn.onclick = () => { tagWrap.classList.toggle('hidden'); tagBtn.classList.toggle('on'); };
+const spinBtn = document.getElementById('spinBtn');
+spinBtn.onclick = () => { controls.autoRotate = !controls.autoRotate; spinBtn.classList.toggle('on'); controls.target.set(-5, 1.6, 0); };
+controls.autoRotateSpeed = 1.2;
+
+// ---------- GLB export ----------
+async function exportGLB() {
+  const exporter = new GLTFExporter();
+  const hidden = []; truck.traverse(o => { if (!o.visible) hidden.push(o); });
+  return await exporter.parseAsync(truck, { binary:true, onlyVisible:true });
+}
+window.exportGLB = exportGLB;
+const glbBtn = document.getElementById('glbBtn'); if (glbBtn) glbBtn.onclick = async () => {
+  const buf = await exportGLB();
+  const url = URL.createObjectURL(new Blob([buf], { type:'model/gltf-binary' }));
+  const a = document.createElement('a'); a.href = url; a.download = 'AmeriPro_VacTruck.glb'; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+};
+
+// ---------- loop ----------
+const tmp = new THREE.Vector3(), ray = new THREE.Raycaster(); let frame = 0;
+function occlusion() {
+  spots.forEach(s => {
+    const dir = s.v.clone().sub(camera.position); const d = dir.length(); dir.normalize();
+    ray.set(camera.position, dir); ray.far = d;
+    const hit = ray.intersectObject(truck, true)[0];
+    s.el.style.opacity = hit && hit.distance < d - 0.35 ? '0.22' : '1';
+  });
+}
+function updateTags() {
+  if (frame++ % 8 === 0) occlusion();
+  const w = innerWidth, h = innerHeight;
+  spots.forEach(s => {
+    tmp.copy(s.v).project(camera);
+    const vis = tmp.z < 1 && Math.abs(tmp.x) < 1.05 && Math.abs(tmp.y) < 1.05;
+    s.el.style.display = vis ? 'flex' : 'none';
+    s.el.style.left = ((tmp.x + 1)/2 * w) + 'px';
+    s.el.style.top = ((1 - tmp.y)/2 * h) + 'px';
+  });
+}
+addEventListener('resize', () => { camera.aspect = innerWidth/innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+function loop() {
+  if (anim) {
+    anim.t = Math.min(1, anim.t + 0.03);
+    const e = anim.t < 0.5 ? 2*anim.t*anim.t : 1 - Math.pow(-2*anim.t + 2, 2)/2;
+    camera.position.lerpVectors(anim.p0, anim.p1, e);
+    controls.target.lerpVectors(anim.t0, anim.t1, e);
+    if (anim.t >= 1) anim = null;
+  }
+  controls.update();
+  renderer.render(scene, camera);
+  updateTags();
+  requestAnimationFrame(loop);
+}
+loop();
+window.__ready = true;
+window.__goView = (k) => { const v = VIEWS[k]; camera.position.set(...v.pos); controls.target.set(...v.tgt); controls.update(); };
+</script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../favicon.ico" type="image/x-icon">
+<title>Vacuum Pump Truck: Grease Trap SOP | AmeriPro</title>
+<!-- Generated from SOP.md by scripts/build-pumptruck.py. Edit page-template.html or SOP.md, not index.html. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#e6e9e6; --sheet:#f4f6f3; --fg:#1b1f1c; --mute:#56605a; --line:#bcc3bd;
+  --green:#45c41f; --greendk:#2d8a12; --tag:#f4c81e; --tagfg:#1d1a0c; --warn:#b8281f; --warnbg:#fbe9e6;
+  --plate:#14181a; --platefg:#e3e7e4; --logof:none;
+  --display:"Barlow Condensed","Arial Narrow",sans-serif; --body:"Barlow","Helvetica Neue",Arial,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#171a1b; --sheet:#202526; --fg:#e8ebe8; --mute:#a2aba5; --line:#3b4443;
+  --greendk:#6ee044; --warn:#ff7a6c; --warnbg:#3a201d; --plate:#0d1011; --logof:invert(1); color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.55 var(--body);padding:0 16px 64px}
+.wrap{max-width:1140px;margin:0 auto;display:grid;gap:56px}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.04;margin:0;text-wrap:balance}
+h1{font-size:clamp(42px,6vw,72px);text-transform:uppercase}
+h2{font-size:clamp(28px,3.6vw,40px);text-transform:uppercase;margin-bottom:14px}
+h3{font-size:22px;font-weight:600;margin:26px 0 10px}
+p{margin:0 0 12px;max-width:72ch}
+a{color:inherit}
+.mute{color:var(--mute)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:18px;flex-wrap:wrap}
+.top img{height:54px;width:auto;filter:var(--logof)}
+.top nav{display:flex;gap:16px;font:500 13px/1 var(--mono);text-transform:uppercase;letter-spacing:.04em;flex-wrap:wrap}
+.top nav a{text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:3px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
+.hero img{width:100%;display:block;aspect-ratio:4/5;max-height:600px;object-fit:cover;object-position:50% 72%;border-radius:4px}
+.kicker{font:500 13px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--greendk);margin-bottom:12px}
+.lead{font-size:20px;line-height:1.45;margin:18px 0 22px}
+.plate{background:var(--plate);color:var(--platefg);padding:14px 18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 18px;border-radius:4px}
+.plate span{display:block;font-size:12px;opacity:.7}
+.plate b{font:500 15px/1.25 var(--mono)}
+.dl{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:6px;border:1px solid var(--line);background:var(--sheet);text-decoration:none;font-weight:600;font-size:15px}
+.btn.pri{background:var(--green);border-color:var(--green);color:#0f1a0c}
+.btn small{font:400 12px/1 var(--mono);opacity:.75}
+.viewer{display:grid;gap:12px}
+.viewer iframe{width:100%;height:min(72vh,620px);border:0;border-radius:6px;background:#3a4144;display:block}
+.photos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.photos figure{margin:0}
+.photos img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;border-radius:4px}
+.photos figcaption{font-size:13.5px;color:var(--mute);margin-top:6px}
+.warnbox{border-left:5px solid var(--warn);background:var(--warnbg);padding:14px 18px;border-radius:2px}
+.warnbox b{color:var(--warn)}
+.sop{display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px;align-items:start}
+.jump{position:sticky;top:16px;display:grid;gap:2px;font-size:14.5px}
+.jump a{text-decoration:none;padding:6px 8px;border-radius:4px}
+.jump a:hover{background:var(--sheet)}
+.jump b{font-family:var(--mono);font-weight:500;color:var(--greendk);display:inline-block;width:1.8em}
+.sop-body{display:grid;gap:44px}
+.sop-sec{background:var(--sheet);border:1px solid var(--line);border-radius:6px;padding:26px 28px;scroll-margin-top:16px}
+.sop-sec ul,.sop-sec ol{padding-left:1.4em;margin:0 0 12px}
+.sop-sec li{margin:4px 0;max-width:76ch}
+.sop-sec li.chk{list-style:none;position:relative}
+.sop-sec li.chk::before{content:"";position:absolute;left:-1.35em;top:.3em;width:.9em;height:.9em;border:1.5px solid var(--mute);border-radius:2px}
+.tbl{overflow-x:auto;margin:6px 0 14px}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font:600 13px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.03em;color:var(--mute);border-bottom:2px solid var(--line)}
+.sources{font-size:14.5px;color:var(--mute)}
+@media (max-width:860px){.hero,.sop{grid-template-columns:minmax(0,1fr)}.jump{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}.photos{grid-template-columns:repeat(2,minmax(0,1fr))}.plate{grid-template-columns:repeat(2,minmax(0,1fr))}.sop-sec{padding:20px 18px}}
+@media print{.top nav,.dl,.viewer,.photos,.jump{display:none}.sop{grid-template-columns:1fr}.sop-sec{border:0;padding:0;break-inside:auto}body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <a href="../index.html"><img src="../mwt/ameripro_logo.jpg" alt="AmeriPro Environmental Services"></a>
+  <nav aria-label="Site">
+    <a href="../index.html">Operations</a>
+    <a href="../screwpress/index.html">Screw press</a>
+    <a href="../mwt/index.html">Water treatment</a>
+    <a href="../future-concepts.html">Concepts</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div>
+    <div class="kicker">Equipment SOP · Grease trap service</div>
+    <h1>Vacuum pump truck</h1>
+    <p class="lead">How we pump a grease trap and offload the load into the yard frac tank, step by step, without injury, spill or damage to the truck. Read it before your first run. Sign it off with the safety officer before you run the vacuum system alone.</p>
+    <div class="plate">
+      <div><span>Chassis</span><b>Western Star 4700</b></div>
+      <div><span>Vacuum pump</span><b>Jurop rotary vane</b></div>
+      <div><span>Tank</span><b>U.S. Tank Ind.</b></div>
+      <div><span>USDOT</span><b>4054157</b></div>
+      <div><span>FOG permit</span><b>500-896</b></div>
+      <div><span>Plate</span><b>GA GEX129</b></div>
+    </div>
+    <div class="dl">
+      <a class="btn pri" href="AmeriPro_Pump_Truck_SOP.pdf" download>Download SOP (PDF) <small>12 pp · 300 KB</small></a>
+      <a class="btn" href="AmeriPro_VacTruck.glb" download>3D model (.glb) <small>3.4 MB</small></a>
+      <a class="btn" href="truck3d.html">Open 3D viewer</a>
+    </div>
+  </div>
+  <img src="img/hero.webp" alt="AmeriPro vacuum truck, driver side front three-quarter view" width="1050" height="1400">
+</section>
+
+<section class="viewer" aria-labelledby="v-h">
+  <h2 id="v-h">Know the truck</h2>
+  <p>Drag to turn the model, scroll to zoom. Click a numbered tag to see what the part does and which SOP step covers it. The model is built from our photos and its proportions are approximate.</p>
+  <iframe src="truck3d.html?embed" title="Interactive 3D model of the AmeriPro vacuum truck" loading="lazy" allowfullscreen></iframe>
+</section>
+
+<section class="photos" aria-label="Photos of the truck">
+  <figure><img src="img/pump.webp" alt="Jurop vacuum pump, moisture traps and oil reservoir" loading="lazy"><figcaption>Pump, moisture traps and vane-oil reservoir (driver side)</figcaption></figure>
+  <figure><img src="img/rear.webp" alt="Rear of tank with valves and hoses" loading="lazy"><figcaption>Rear head: 4 in. valve, sight glasses, hose hangers</figcaption></figure>
+  <figure><img src="img/side.webp" alt="Passenger side of the truck" loading="lazy"><figcaption>Passenger side: toolbox, fuel tank, ladder</figcaption></figure>
+  <figure><img src="img/cab.webp" alt="Cab interior with dash and shifter" loading="lazy"><figcaption>Cab: PTO switch, Allison R-N-D shifter, parking brake</figcaption></figure>
+</section>
+
+<div class="warnbox"><b>Never enter a grease trap, interceptor or frac tank.</b> All work is done from outside. Wear a bump-tested 4-gas monitor at every trap and every offload. Stop work at 20 ppm H2S.</div>
+
+<section class="sop" aria-label="Standard operating procedure">
+  <nav class="jump" aria-label="SOP sections"><!--SOP-NAV--></nav>
+  <div class="sop-body">
+<!--SOP-BODY-->
+    <p class="sources">Prepared by Jeff Ricks, Technical Director / OSHA Safety Officer, AmeriPro Environmental Services · December 2026. Spill line: <a href="https://epd.georgia.gov/emergency-response">Georgia EPD Emergency Response</a>. Blanks (tank capacity, pump model, operating RPM, maximum offload pressure, contact numbers) are filled in from the truck's data plates and manuals.</p>
+  </div>
+</section>
+
+</div>
+</body>
+</html>
