@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../favicon.ico" type="image/x-icon">
+<title>Vacuum Pump Truck: Grease Trap SOP | AmeriPro</title>
+<!-- Generated from SOP.md by scripts/build-pumptruck.py. Edit page-template.html or SOP.md, not index.html. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#e6e9e6; --sheet:#f4f6f3; --fg:#1b1f1c; --mute:#56605a; --line:#bcc3bd;
+  --green:#45c41f; --greendk:#2d8a12; --tag:#f4c81e; --tagfg:#1d1a0c; --warn:#b8281f; --warnbg:#fbe9e6;
+  --plate:#14181a; --platefg:#e3e7e4; --logof:none;
+  --display:"Barlow Condensed","Arial Narrow",sans-serif; --body:"Barlow","Helvetica Neue",Arial,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#171a1b; --sheet:#202526; --fg:#e8ebe8; --mute:#a2aba5; --line:#3b4443;
+  --greendk:#6ee044; --warn:#ff7a6c; --warnbg:#3a201d; --plate:#0d1011; --logof:invert(1); color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.55 var(--body);padding:0 16px 64px}
+.wrap{max-width:1140px;margin:0 auto;display:grid;gap:56px}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.04;margin:0;text-wrap:balance}
+h1{font-size:clamp(42px,6vw,72px);text-transform:uppercase}
+h2{font-size:clamp(28px,3.6vw,40px);text-transform:uppercase;margin-bottom:14px}
+h3{font-size:22px;font-weight:600;margin:26px 0 10px}
+p{margin:0 0 12px;max-width:72ch}
+a{color:inherit}
+.mute{color:var(--mute)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:18px;flex-wrap:wrap}
+.top img{height:54px;width:auto;filter:var(--logof)}
+.top nav{display:flex;gap:16px;font:500 13px/1 var(--mono);text-transform:uppercase;letter-spacing:.04em;flex-wrap:wrap}
+.top nav a{text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:3px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
+.hero img{width:100%;display:block;aspect-ratio:4/5;max-height:600px;object-fit:cover;object-position:50% 72%;border-radius:4px}
+.kicker{font:500 13px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--greendk);margin-bottom:12px}
+.lead{font-size:20px;line-height:1.45;margin:18px 0 22px}
+.plate{background:var(--plate);color:var(--platefg);padding:14px 18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 18px;border-radius:4px}
+.plate span{display:block;font-size:12px;opacity:.7}
+.plate b{font:500 15px/1.25 var(--mono)}
+.dl{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:6px;border:1px solid var(--line);background:var(--sheet);text-decoration:none;font-weight:600;font-size:15px}
+.btn.pri{background:var(--green);border-color:var(--green);color:#0f1a0c}
+.btn small{font:400 12px/1 var(--mono);opacity:.75}
+.viewer{display:grid;gap:12px}
+.viewer iframe{width:100%;height:min(72vh,620px);border:0;border-radius:6px;background:#3a4144;display:block}
+.photos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.photos figure{margin:0}
+.photos img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;border-radius:4px}
+.photos figcaption{font-size:13.5px;color:var(--mute);margin-top:6px}
+.warnbox{border-left:5px solid var(--warn);background:var(--warnbg);padding:14px 18px;border-radius:2px}
+.warnbox b{color:var(--warn)}
+.sop{display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px;align-items:start}
+.jump{position:sticky;top:16px;display:grid;gap:2px;font-size:14.5px}
+.jump a{text-decoration:none;padding:6px 8px;border-radius:4px}
+.jump a:hover{background:var(--sheet)}
+.jump b{font-family:var(--mono);font-weight:500;color:var(--greendk);display:inline-block;width:1.8em}
+.sop-body{display:grid;gap:44px}
+.sop-sec{background:var(--sheet);border:1px solid var(--line);border-radius:6px;padding:26px 28px;scroll-margin-top:16px}
+.sop-sec ul,.sop-sec ol{padding-left:1.4em;margin:0 0 12px}
+.sop-sec li{margin:4px 0;max-width:76ch}
+.sop-sec li.chk{list-style:none;position:relative}
+.sop-sec li.chk::before{content:"";position:absolute;left:-1.35em;top:.3em;width:.9em;height:.9em;border:1.5px solid var(--mute);border-radius:2px}
+.tbl{overflow-x:auto;margin:6px 0 14px}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font:600 13px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.03em;color:var(--mute);border-bottom:2px solid var(--line)}
+.sources{font-size:14.5px;color:var(--mute)}
+@media (max-width:860px){.hero,.sop{grid-template-columns:minmax(0,1fr)}.jump{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}.photos{grid-template-columns:repeat(2,minmax(0,1fr))}.plate{grid-template-columns:repeat(2,minmax(0,1fr))}.sop-sec{padding:20px 18px}}
+@media print{.top nav,.dl,.viewer,.photos,.jump{display:none}.sop{grid-template-columns:1fr}.sop-sec{border:0;padding:0;break-inside:auto}body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <a href="../index.html"><img src="../mwt/ameripro_logo.jpg" alt="AmeriPro Environmental Services"></a>
+  <nav aria-label="Site">
+    <a href="../index.html">Operations</a>
+    <a href="../screwpress/index.html">Screw press</a>
+    <a href="../mwt/index.html">Water treatment</a>
+    <a href="../future-concepts.html">Concepts</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div>
+    <div class="kicker">Equipment SOP · Grease trap service</div>
+    <h1>Vacuum pump truck</h1>
+    <p class="lead">How we pump a grease trap and offload the load into the yard frac tank, step by step, without injury, spill or damage to the truck. Read it before your first run. Sign it off with the safety officer before you run the vacuum system alone.</p>
+    <div class="plate">
+      <div><span>Chassis</span><b>Western Star 4700</b></div>
+      <div><span>Vacuum pump</span><b>Jurop rotary vane</b></div>
+      <div><span>Tank</span><b>U.S. Tank Ind.</b></div>
+      <div><span>USDOT</span><b>4054157</b></div>
+      <div><span>FOG permit</span><b>500-896</b></div>
+      <div><span>Plate</span><b>GA GEX129</b></div>
+    </div>
+    <div class="dl">
+      <a class="btn pri" href="AmeriPro_Pump_Truck_SOP.pdf" download>Download SOP (PDF) <small>12 pp · 300 KB</small></a>
+      <a class="btn" href="AmeriPro_VacTruck.glb" download>3D model (.glb) <small>3.4 MB</small></a>
+      <a class="btn" href="truck3d.html">Open 3D viewer</a>
+    </div>
+  </div>
+  <img src="img/hero.webp" alt="AmeriPro vacuum truck, driver side front three-quarter view" width="1050" height="1400">
+</section>
+
+<section class="viewer" aria-labelledby="v-h">
+  <h2 id="v-h">Know the truck</h2>
+  <p>Drag to turn the model, scroll to zoom. Click a numbered tag to see what the part does and which SOP step covers it. The model is built from our photos and its proportions are approximate.</p>
+  <iframe src="truck3d.html?embed" title="Interactive 3D model of the AmeriPro vacuum truck" loading="lazy" allowfullscreen></iframe>
+</section>
+
+<section class="photos" aria-label="Photos of the truck">
+  <figure><img src="img/pump.webp" alt="Jurop vacuum pump, moisture traps and oil reservoir" loading="lazy"><figcaption>Pump, moisture traps and vane-oil reservoir (driver side)</figcaption></figure>
+  <figure><img src="img/rear.webp" alt="Rear of tank with valves and hoses" loading="lazy"><figcaption>Rear head: 4 in. valve, sight glasses, hose hangers</figcaption></figure>
+  <figure><img src="img/side.webp" alt="Passenger side of the truck" loading="lazy"><figcaption>Passenger side: toolbox, fuel tank, ladder</figcaption></figure>
+  <figure><img src="img/cab.webp" alt="Cab interior with dash and shifter" loading="lazy"><figcaption>Cab: PTO switch, Allison R-N-D shifter, parking brake</figcaption></figure>
+</section>
+
+<div class="warnbox"><b>Never enter a grease trap, interceptor or frac tank.</b> All work is done from outside. Wear a bump-tested 4-gas monitor at every trap and every offload. Stop work at 20 ppm H2S.</div>
+
+<section class="sop" aria-label="Standard operating procedure">
+  <nav class="jump" aria-label="SOP sections"><a href="#s1"><b>1</b> Purpose, scope and equipment</a><a href="#s2"><b>2</b> Hazards and required PPE</a><a href="#s3"><b>3</b> Pre-trip inspection</a><a href="#s4"><b>4</b> Arrival and site setup</a><a href="#s5"><b>5</b> Pumping the grease trap</a><a href="#s6"><b>6</b> Closing out the trap</a><a href="#s7"><b>7</b> Transport to the frac tank</a><a href="#s8"><b>8</b> Unloading into the frac tank</a><a href="#s9"><b>9</b> Emergency procedures</a><a href="#s10"><b>10</b> Post-trip, maintenance and records</a></nav>
+  <div class="sop-body">
+<section class="sop-sec"><h2 id="s1">1. Purpose, scope and equipment</h2>
+<p>This SOP sets the required steps to pump fats, oils and grease (FOG) from customer grease traps with the AmeriPro vacuum truck and offload it into the yard frac tank without injury, spill or equipment damage. It applies to every driver and helper who operates the truck. No one runs the vacuum system alone until they have been trained on this SOP and signed it off (Section 10).</p>
+<p><strong>Never enter a grease trap, interceptor or frac tank.</strong> All work is done from outside. Entry is a permit-required confined space under OSHA 29 CFR 1910.146 and is not covered by this SOP.</p>
+<h3>Unit identification</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Detail (verify against the truck)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chassis</td>
+<td>Western Star 4700, white cab, green bumper and fenders</td>
+</tr>
+<tr>
+<td>Axles</td>
+<td>Steer axle + lift (pusher) axle + rear tandem</td>
+</tr>
+<tr>
+<td>Transmission</td>
+<td>Allison automatic, pushbutton R-N-D shifter</td>
+</tr>
+<tr>
+<td>Brakes</td>
+<td>Air brakes; yellow parking brake knob on dash</td>
+</tr>
+<tr>
+<td>Plate</td>
+<td>Georgia GEX129, registered 80,000 lb</td>
+</tr>
+<tr>
+<td>USDOT</td>
+<td>4054157</td>
+</tr>
+<tr>
+<td>FOG hauler permit</td>
+<td>500-896</td>
+</tr>
+<tr>
+<td>Tank</td>
+<td>Green steel vacuum tank, U.S. Tank Industries; capacity: <strong>fill in from tank data plate</strong></td>
+</tr>
+<tr>
+<td>Vacuum pump</td>
+<td>Jurop rotary-vane pump, driver's side behind cab; model: <strong>fill in from pump tag</strong></td>
+</tr>
+<tr>
+<td>Moisture traps</td>
+<td>Two stacked black traps with wing-nut lids between tank and pump; lower trap has the vacuum gauge</td>
+</tr>
+<tr>
+<td>Pump lubrication</td>
+<td>White vane-oil reservoir next to the pump</td>
+</tr>
+<tr>
+<td>Valves</td>
+<td>Rear 4 in. discharge/suction valve with cam-lock fitting; side valve on rear head</td>
+</tr>
+<tr>
+<td>Hoses</td>
+<td>Green suction hose stored in side trays and on rear head hangers</td>
+</tr>
+<tr>
+<td>Annual DOT inspection</td>
+<td>Passed June 2026 (49 CFR 396.17); next due June 2027</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Responsibilities</h3>
+<ul>
+<li><strong>Driver/operator</strong>: runs the pre-trip, the pump and all valves; stops work when anything is unsafe.</li>
+<li><strong>Helper</strong>: hoses, lids, cones, gas monitor, and watches the hose and trap while pumping.</li>
+<li><strong>Safety officer</strong>: training, sign-off, gas-monitor calibration records, incident review.</li>
+<li><strong>Customer contact</strong>: shown where the trap is and signs the service manifest.</li>
+</ul>
+</section><section class="sop-sec"><h2 id="s2">2. Hazards and required PPE</h2>
+<p>The main hazard on this job is <strong>hydrogen sulfide (H2S)</strong>. It builds up in grease traps and frac tanks when waste goes septic. At high levels it kills your sense of smell, so the rotten-egg odor is not a warning you can trust. A calibrated 4-gas monitor (O2, LEL, CO, H2S), worn in the breathing zone, is mandatory for every trap and every offload.</p>
+<h3>Gas action levels (company rule)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Monitor reading</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H2S under 10 ppm, O2 19.5–23.5%, LEL under 10%</td>
+<td>Work normally; stay upwind</td>
+</tr>
+<tr>
+<td>H2S 10 ppm or more (low alarm)</td>
+<td>Step back upwind, let the opening air out, recheck before you resume</td>
+</tr>
+<tr>
+<td>H2S 20 ppm or more, or any reading still climbing</td>
+<td>Stop work, close the valves, move everyone upwind, call the supervisor</td>
+</tr>
+<tr>
+<td>LEL 10% or more</td>
+<td>Stop work, kill every ignition source including the truck engine if it is safe to do so, leave the area</td>
+</tr>
+</tbody>
+</table></div>
+<p>For reference: OSHA's general-industry limit for H2S is a 20 ppm ceiling, and 100 ppm is immediately dangerous to life and health. Bump-test the monitor every day before use and keep the calibration log.</p>
+<h3>Other hazards</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Hazard</th>
+<th>Control</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fall into an open trap or manhole</td>
+<td>Never leave a lid off unattended; cones or a barricade around every opening; never stand over an open trap</td>
+</tr>
+<tr>
+<td>Lifting heavy lids</td>
+<td>Lid hook or lifter, two people for concrete or cast lids, lift with the legs</td>
+</tr>
+<tr>
+<td>Slips on grease</td>
+<td>Slip-resistant boots, absorbent and degreaser on hand, clean as you go</td>
+</tr>
+<tr>
+<td>Traffic in lots and drive-throughs</td>
+<td>Hi-vis vest, cones behind and beside the truck, spotter when backing</td>
+</tr>
+<tr>
+<td>Hose whip or a blown fitting</td>
+<td>Cam-locks seated and pinned, hoses checked for cuts and soft spots, never pressurize a damaged hose</td>
+</tr>
+<tr>
+<td>Tank over-pressure when offloading</td>
+<td>Stay under the tank's rated pressure, keep the relief valve working, never sit on a pressurized tank</td>
+</tr>
+<tr>
+<td>Hot pump and exhaust</td>
+<td>Gloves; keep hands off the pump body and the exhaust silencer</td>
+</tr>
+<tr>
+<td>Rotating PTO and driveline</td>
+<td>No loose clothing; guards in place; never reach in with the PTO engaged</td>
+</tr>
+<tr>
+<td>Biological contamination</td>
+<td>Nitrile under work gloves, no eating or smoking until hands are washed, first-aid kit and eyewash on the truck</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Required PPE</h3>
+<ul>
+<li>Safety glasses with side shields; add a face shield when breaking hose connections or opening the rear valve</li>
+<li>Chemical-resistant gloves (nitrile inner, PVC or neoprene outer)</li>
+<li>Slip-resistant waterproof boots, steel or composite toe</li>
+<li>Class 2 hi-vis vest</li>
+<li>Personal 4-gas monitor clipped near the collar</li>
+<li>Hearing protection when the vacuum pump is running</li>
+</ul>
+</section><section class="sop-sec"><h2 id="s3">3. Pre-trip inspection</h2>
+<p>The truck does not leave the yard until the DOT pre-trip and the vacuum-system check both pass. Record defects on the driver vehicle inspection report (DVIR). Anything that affects safe operation is fixed before the truck is used (49 CFR 396.11 and 396.13). This truck has a GVWR over 26,000 lb, so the driver needs a Class B CDL with a current medical card.</p>
+<h3>Chassis (DOT walk-around)</h3>
+<ul>
+<li class="chk">Tires: tread depth, inflation and sidewalls on all axles, including the lift axle</li>
+<li class="chk">Wheels: lug nuts tight, no rust trails or cracks</li>
+<li class="chk">Air system builds to governor cut-out; no audible leaks; brakes hold on a tug test</li>
+<li class="chk">Lift axle raises and lowers; it is down when the truck is loaded</li>
+<li class="chk">All lights work: headlights, turn signals, brake lights, rear bar lights, tank work lights</li>
+<li class="chk">Mirrors, wipers, horn, backup alarm and backup camera</li>
+<li class="chk">Fluids: engine oil, coolant, hydraulic, washer; no leaks under the truck</li>
+<li class="chk">Rear bumper/ICC bar secure; mud flaps present</li>
+<li class="chk">Fire extinguisher charged, triangles, first-aid kit, eyewash, spill kit stocked</li>
+<li class="chk">Paperwork: registration, insurance, FOG permit 500-896, manifests, annual inspection current</li>
+</ul>
+<h3>Vacuum system</h3>
+<ul>
+<li class="chk">Vane-oil reservoir (white bottle beside the pump) filled to the line with the oil the pump maker specifies</li>
+<li class="chk">Both moisture traps drained through their bottom drains; lids seated and wing nuts snug</li>
+<li class="chk">Primary shutoff (float) in the tank moves freely and is clean; check through the top manway with the tank empty and vented</li>
+<li class="chk">Vacuum gauge on the lower trap reads zero with the system vented</li>
+<li class="chk">Pressure relief valve and vacuum relief valve are free and not painted or greased over</li>
+<li class="chk">Rear and side valves open and close fully; caps and gaskets present; cam-lock gaskets not cracked</li>
+<li class="chk">Sight glasses on the rear head are clean and not cracked</li>
+<li class="chk">Suction hoses: no cuts, kinks or crushed sections; cam-lock arms close and lock</li>
+<li class="chk">Top manway gasket is sound and the lid clamps close tight</li>
+<li class="chk">Tank is empty or at a known level before the route starts (record the level)</li>
+</ul>
+</section><section class="sop-sec"><h2 id="s4">4. Arrival and site setup</h2>
+<p>Set the site up before any lid comes off. The truck should be parked, chocked and coned off, the gas monitor running, and the customer told what you are doing.</p>
+<ol>
+<li>Check in with the manager on duty. Confirm which trap or traps to pump and where they are. Ask whether anything unusual went down the drain, such as chemicals, cleaners or fryer oil dumped in bulk.</li>
+<li>Walk the route from the truck to the trap. Look for overhead lines, low canopies, soft ground, pedestrians and drive-through traffic.</li>
+<li>Position the truck as close as is practical, with the suction hose run as short and as straight as possible. Keep the trap upwind of the exhaust.</li>
+<li>Set the parking brake, put the transmission in neutral and chock the wheels.</li>
+<li>Set cones behind the truck and around the hose path. Block or redirect foot traffic around the trap area.</li>
+<li>Turn on the gas monitor and confirm it has passed its bump test. Put on all PPE from Section 2.</li>
+<li>Lay down absorbent pads where the hose will connect and at the trap opening.</li>
+<li>Take a <strong>before</strong> photo of the trap lid and the surrounding area for the service record.</li>
+</ol>
+</section><section class="sop-sec"><h2 id="s5">5. Pumping the grease trap</h2>
+<p>The trap is pumped completely. Pull out the floating grease cap, the water layer and the settled solids. Skimming off only the top layer does not meet most FOG ordinances.</p>
+<h3>Open the trap</h3>
+<ol>
+<li>Hold the gas monitor near the lid seam before lifting. Then lift the lid with a lid hook, standing to the side and upwind.</li>
+<li>Let the opening air out for at least 1–2 minutes. Read the monitor at the opening and act on Section 2's action levels.</li>
+<li>Note the condition of the trap before pumping. Measure the grease cap and solids depth with a sludge judge or pole if the customer's FOG program asks for it.</li>
+</ol>
+<h3>Connect and start the vacuum</h3>
+<ol start="4">
+<li>Connect the suction hose to the rear valve with the cam-lock. Close both arms and pin or tie them. Lay the hose without kinks or sharp bends.</li>
+<li>Confirm all tank valves are <strong>closed</strong>, except the one the hose is on, which also stays closed for now. The top manway must be clamped shut.</li>
+<li>In the cab, with the engine idling, the parking brake set and the transmission in neutral, engage the PTO with the dash switch. Engage only at idle.</li>
+<li>At the pump, set the 4-way selector lever to <strong>VACUUM</strong>. Bring the engine to the operating RPM set by the pump maker or the shop. Write that RPM here: ______.</li>
+<li>Watch the gauge on the moisture trap. Let the tank build vacuum with the valve still closed.</li>
+</ol>
+<h3>Pump</h3>
+<ol start="9">
+<li>Put the wand or hose end into the trap, then slowly open the rear valve. Pull the grease cap first, then the water, then work the solids off the bottom and corners.</li>
+<li>The helper stays at the trap and keeps the hose end under the liquid, away from the baffles, tees and outlet pipe. Never put a hand in the trap.</li>
+<li>Break up a hardened grease cap with a trap tool or pole. If the customer allows it, a small amount of hot water can be used. Do not add chemicals.</li>
+<li>Watch the rear sight glasses for the tank level. <strong>Stop at about 90% full.</strong> Never rely on the primary float shutoff as a level gauge.</li>
+<li>If the vacuum gauge jumps high and flow stops, the hose is plugged. Close the rear valve, then clear the plug by vacuum-and-release or by tapping the hose. Never point an open hose end at anyone.</li>
+<li>If the pump sound changes, it smokes, or liquid shows in the moisture trap, stop and go to Section 9.</li>
+</ol>
+<h3>Finish</h3>
+<ol start="15">
+<li>When the trap is empty, lift the hose end and pull a little clean water or air through to clear the hose.</li>
+<li>Close the rear valve. Set the 4-way lever to neutral, or leave it on vacuum for transport if that is the shop practice. Drop to idle and disengage the PTO.</li>
+<li>Raise the hose so it drains toward the trap, then uncouple it over an absorbent pad. Cap the valve right away.</li>
+</ol>
+</section><section class="sop-sec"><h2 id="s6">6. Closing out the trap</h2>
+<p>Before you leave, the trap must be inspected, the lid secured, the site clean and the manifest signed.</p>
+<ol>
+<li>Look at the empty trap from outside. Check the baffles, inlet and outlet tees, and walls for cracks, missing parts or heavy corrosion. Take an <strong>after</strong> photo.</li>
+<li>Report any damage to the customer and write it on the manifest. Do not repair it unless that work was quoted.</li>
+<li>Refill the trap with clean water if the local FOG program or the customer requires it.</li>
+<li>Put the lid back and make sure it is fully seated and flush. Check that it will not rock when someone steps on it.</li>
+<li>Clean up any drips with absorbent and degreaser. Bag the used pads and take them with you.</li>
+<li>Fill out the manifest or service record. Include customer, address, trap size, gallons removed, condition, date and time, driver, and the disposal site. Get the customer's signature and leave their copy.</li>
+<li>Pick up the cones last, after the hose is stowed and the lid is down.</li>
+</ol>
+</section><section class="sop-sec"><h2 id="s7">7. Transport to the frac tank</h2>
+<p>A loaded truck is heavy and the load moves, so drive it as a heavy tanker.</p>
+<ul>
+<li>Before moving, walk around the truck. All valves must be closed and capped, the manway clamped, the hoses in their trays and the chocks pulled.</li>
+<li>Lower the lift axle when loaded, as required for legal weight.</li>
+<li>Allow extra stopping distance. Liquid surge pushes the truck forward when you brake and tips it in turns. Brake early, corner slowly and avoid sudden lane changes.</li>
+<li>Never travel with the tank under pressure.</li>
+<li>Stop and check right away if you see a drip or smell a leak. Do not drive on with a leaking valve.</li>
+<li>Know your gross weight. Do not exceed the 80,000 lb registered weight or the axle limits.</li>
+</ul>
+</section><section class="sop-sec"><h2 id="s8">8. Unloading into the frac tank</h2>
+<p>Offload by gravity whenever the head height allows. Use low tank pressure only to finish the job, and never go above the setting on the truck tank's pressure relief valve. Before connecting, the frac tank needs room for the whole load, an open vent and a closed drain.</p>
+<h3>Before connecting</h3>
+<ol>
+<li>Park on level ground at the frac tank's fill connection, inside the containment area if there is one. Set the parking brake, use neutral and chock the wheels.</li>
+<li>Check the frac tank level with the gauge or by measuring it. Confirm the free space is greater than the truck's load in gallons plus a 10% margin. <strong>If it will not fit, do not start.</strong></li>
+<li>Confirm the frac tank vent or hatch is open so air can escape. Filling a sealed frac tank can split it. Stay out of the vent's discharge path. That is where H2S comes out.</li>
+<li>Confirm the frac tank drain and every valve except the fill valve are closed and capped.</li>
+<li>Inspect the containment berm: no standing water to overflow it, drain plug closed, no holes.</li>
+<li>Put drip pans or absorbent under both hose connections.</li>
+<li>Run the gas monitor. Stand upwind of the frac tank's vent and fill point.</li>
+</ol>
+<h3>Connect</h3>
+<ol start="8">
+<li>Connect the offload hose from the truck's rear valve to the frac tank fill valve. Close and pin both cam-locks. The hose must be rated for pressure, not suction-only, if you will pressurize.</li>
+<li>Open the frac tank fill valve first, then slowly open the truck's rear valve.</li>
+</ol>
+<h3>Offload</h3>
+<ol start="10">
+<li><strong>Gravity:</strong> with the 4-way lever in neutral and the top vent cracked or the manway clamps loosened one notch, let the load drain. Watch the rear sight glasses.</li>
+<li><strong>Pressure assist (only if needed):</strong> close the truck's vent and manway. Engage the PTO at idle and set the 4-way lever to <strong>PRESSURE</strong>. Bring the engine up slowly while watching the gauge. Do not exceed the relief-valve setting or the company maximum of ____ psi (fill in from the tank data plate).</li>
+<li>Watch the hose and both connections the whole time. Stop at once if anything leaks, if the hose stiffens and jumps, or if the frac tank level gauge approaches full.</li>
+<li>When the sight glasses show the tank is empty and the hose goes slack, set the lever to neutral and drop to idle. Disengage the PTO.</li>
+</ol>
+<h3>Disconnect</h3>
+<ol start="14">
+<li><strong>Vent the truck tank to zero</strong> before touching any fitting. Read the gauge at 0. Open the manway vent or the relief valve to bleed it.</li>
+<li>Close the truck's rear valve, then close the frac tank fill valve.</li>
+<li>Lift the hose so it drains into the frac tank. Uncouple the frac tank end over a drip pan and cap it, then uncouple and cap the truck end.</li>
+<li>Record the gallons offloaded, date, time and the new frac tank level on the frac tank log.</li>
+<li>Clean any drips inside the containment area. Report any spill outside containment right away (Section 9).</li>
+</ol>
+</section><section class="sop-sec"><h2 id="s9">9. Emergency procedures</h2>
+<p>In any emergency, stop the pump first. Close the valves, move people upwind, then call for help.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Immediate actions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H2S alarm or someone collapses near a trap or tank</td>
+<td>Do not go in or lean over to rescue. Move upwind, call 911, and pull the person clear only if you can do it without entering the space or the gas cloud. Give first aid in fresh air.</td>
+</tr>
+<tr>
+<td>Spill on pavement</td>
+<td>Stop the pump and close the valves. Block storm drains with drain covers or absorbent socks. Dike the spill with absorbent, collect it and put it back in the tank. Tell the customer and the supervisor.</td>
+</tr>
+<tr>
+<td>Spill reaching a storm drain, ditch or creek</td>
+<td>Do everything above, then call <strong>Georgia EPD 24-hour emergency line, (800) 241-4113</strong>, and the supervisor. For a discharge to surface water, also call the National Response Center, (800) 424-8802.</td>
+</tr>
+<tr>
+<td>Tank overfilled, liquid in the moisture traps</td>
+<td>Stop the pump at once. Do not restart it. Drain the traps, check the primary float shutoff, and have the pump inspected before further use. Liquid pulled into a vane pump destroys it.</td>
+</tr>
+<tr>
+<td>Hose blows off or bursts</td>
+<td>Close the nearest valve and stop the pump. Clear the area of anyone splashed. Use the eyewash or rinse skin for 15 minutes.</td>
+</tr>
+<tr>
+<td>Pump overheats, smokes or knocks</td>
+<td>Drop to idle, disengage the PTO and let it cool. Check vane oil and the traps. Tag the truck out of service until it is checked.</td>
+</tr>
+<tr>
+<td>Fire</td>
+<td>Stop the engine if safe. Use the truck extinguisher only on a small fire. Otherwise move everyone away and call 911.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Report every incident and near miss to the safety officer the same day, even if no one was hurt.</p>
+<p><strong>Emergency numbers:</strong> 911 · Georgia EPD (800) 241-4113 · National Response Center (800) 424-8802 · Supervisor ______ · Safety officer ______</p>
+</section><section class="sop-sec"><h2 id="s10">10. Post-trip, maintenance and records</h2>
+<p>End each day with an empty or logged tank, clean equipment, a completed DVIR, and the paperwork filed.</p>
+<h3>End of day</h3>
+<ul>
+<li class="chk">Tank offloaded, or the level recorded if it is held overnight; never park a loaded truck under pressure</li>
+<li class="chk">Hoses rinsed, drained and stowed; cam-lock caps on</li>
+<li class="chk">Moisture traps drained; vane-oil level checked</li>
+<li class="chk">Truck exterior and valves rinsed; spill kit restocked</li>
+<li class="chk">Post-trip DVIR completed and signed</li>
+<li class="chk">Manifests and frac tank log filed</li>
+</ul>
+<h3>Maintenance schedule</h3>
+<p>Fill in intervals from the Jurop pump manual and the tank maker's manual.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Interval</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Drain moisture traps</td>
+<td>Daily</td>
+</tr>
+<tr>
+<td>Check vane-oil reservoir</td>
+<td>Daily</td>
+</tr>
+<tr>
+<td>Clean and test primary float shutoff</td>
+<td>Weekly</td>
+</tr>
+<tr>
+<td>Test pressure and vacuum relief valves</td>
+<td>Monthly</td>
+</tr>
+<tr>
+<td>Inspect and replace pump vanes</td>
+<td>Per Jurop manual (hours)</td>
+</tr>
+<tr>
+<td>Inspect hoses, gaskets and cam-locks</td>
+<td>Weekly</td>
+</tr>
+<tr>
+<td>Gas monitor bump test / full calibration</td>
+<td>Daily / per maker</td>
+</tr>
+<tr>
+<td>DOT annual inspection</td>
+<td>Every 12 months (next: June 2027)</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Records kept</h3>
+<p>Keep for at least 3 years, or longer if the local FOG program requires it: service manifests, frac tank log, frac tank pickup receipts from the disposal or rendering facility, DVIRs, gas-monitor calibration records, training sign-offs, and incident reports.</p>
+<h3>Training sign-off</h3>
+<p>Every operator signs the training sign-off sheet on the last page of the <a href="AmeriPro_Pump_Truck_SOP.pdf">PDF</a> after being shown each step on the truck.</p>
+</section>
+    <p class="sources">Prepared by Jeff Ricks, Technical Director / OSHA Safety Officer, AmeriPro Environmental Services · December 2026. Spill line: <a href="https://epd.georgia.gov/emergency-response">Georgia EPD Emergency Response</a>. Blanks (tank capacity, pump model, operating RPM, maximum offload pressure, contact numbers) are filled in from the truck's data plates and manuals.</p>
+  </div>
+</section>
+
+</div>
+</body>
+</html>
