@@ -19,6 +19,14 @@ It works offline after the first load (`pumptruck/sw.js`). jsPDF is vendored
 in `pumptruck/vendor/`. Checklist items live at the top of the page script;
 keep them in step with `pumptruck/SOP.md`.
 
+The shop shelf inventory app is at `/inventory/`: a mobile-first 2D map of the
+shop shelving units with "where is it?" search, take/restock buttons, a
+parts-clerk reorder queue and an activity log. Stock is stored only in each
+device's browser (localStorage). Its React + TypeScript + Vite source is in
+`inventory/app/`; after editing, run `npm install` once and then
+`npm run build` inside `inventory/app/`, which rewrites `inventory/index.html`
+and `inventory/assets/`. Commit both the source and the built files.
+
 Future Concepts is at `/future-concepts.html`, linked from the main operations
 header and the mobile water-treatment portal. It collects flood response,
 DryForce, HybridForce-60, Reclaim-25, SmartTrap / GREX-1000 and the pump-skid

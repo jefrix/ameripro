@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+@layer base {
+  html, body {
+    overscroll-behavior-y: none;
+  }
+}
+
+@keyframes pulse-ring {
+  0%, 100% {
+    opacity: 1;
+    stroke-width: 3.5;
+  }
+  50% {
+    opacity: 0.55;
+    stroke-width: 5.5;
+  }
+}
+
+.search-match-pulse {
+  animation: pulse-ring 1.4s ease-in-out infinite;
+}
