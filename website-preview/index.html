@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="preview.css">
+  <link rel="stylesheet" href="preview.css?v=2">
   <script src="preview.js" defer></script>
 </head>
 <body>
@@ -22,14 +22,17 @@
     </div>
   </div>
 
-  <header class="site-header" id="top">
+  <header class="site-header homepage-header" id="top">
     <div class="wrap site-header-inner">
       <a class="brand" href="#top"><img src="ameripro-logo.png" width="420" height="168" alt="AmeriPro Environmental Services"></a>
       <nav aria-label="Main navigation">
         <a href="#services">Services</a>
         <a href="#service-area">Service area</a>
       </nav>
-      <a class="button button-lime header-action" href="#request">Request service <span aria-hidden="true">↗</span></a>
+      <div class="header-actions">
+        <a class="button button-outline button-overview" href="service-overview.html">View service overview</a>
+        <a class="button button-lime header-action" href="#request">Request service <span aria-hidden="true">↗</span></a>
+      </div>
     </div>
   </header>
 
