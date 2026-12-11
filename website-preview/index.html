@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#091004">
+  <title>AmeriPro Environmental Services | Homepage Preview</title>
+  <link rel="icon" href="../favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="preview.css">
+  <script src="preview.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="preview-banner">
+    <div class="wrap preview-inner">
+      <span>Homepage design preview</span>
+      <a href="../index.html">Back to Local Operations <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+
+  <header class="site-header" id="top">
+    <div class="wrap site-header-inner">
+      <a class="brand" href="#top"><img src="ameripro-logo.png" width="420" height="168" alt="AmeriPro Environmental Services"></a>
+      <nav aria-label="Main navigation">
+        <a href="#services">Services</a>
+        <a href="#service-area">Service area</a>
+      </nav>
+      <a class="button button-lime header-action" href="#request">Request service <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">East Dublin, Georgia</p>
+          <h1 id="hero-title">Commercial kitchen <span>services.</span></h1>
+          <p class="hero-description">Grease trap cleaning, exhaust hood cleaning, and equipment repair for restaurants and commercial kitchens.</p>
+          <div class="hero-actions">
+            <a class="button button-lime" href="#request">Request service <span aria-hidden="true">↗</span></a>
+            <a class="button button-outline" href="tel:+14785953906">Call 478-595-3906</a>
+          </div>
+        </div>
+        <figure class="hero-photo">
+          <img src="fleet.jpg" width="900" height="1200" alt="Two green and white AmeriPro vacuum trucks" fetchpriority="high">
+        </figure>
+      </div>
+    </section>
+
+    <section class="wrap service-section" id="services" aria-labelledby="services-title">
+      <div class="section-intro">
+        <h2 id="services-title">Our services</h2>
+        <p>Schedule routine cleaning or tell us what needs repair.</p>
+      </div>
+      <div class="service-grid">
+        <article class="service-card service-featured">
+          <h3>Grease trap cleaning</h3>
+          <p>Routine pumping and disposal of fats, oils, and grease to help prevent backups and odors.</p>
+          <a href="#request" data-service="grease-trap">Request grease trap service <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="service-card">
+          <h3>Exhaust hood cleaning</h3>
+          <p>Remove grease buildup from commercial kitchen exhaust hoods.</p>
+          <a href="#request" data-service="exhaust-hood">Request hood cleaning <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="service-card">
+          <h3>Equipment repair</h3>
+          <p>Get help diagnosing and repairing commercial kitchen equipment.</p>
+          <a href="#request" data-service="equipment-repair">Request equipment repair <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <div class="contact-section">
+      <div class="wrap contact-grid">
+        <section id="service-area" class="area" aria-labelledby="area-title">
+          <p class="eyebrow">Service area</p>
+          <h2 id="area-title">Based in<br>East Dublin, GA.</h2>
+          <p>Call with your business ZIP code and we’ll confirm coverage for the service you need.</p>
+          <address>210 Savannah Ave<br>East Dublin, GA 31027</address>
+          <a class="area-phone" href="tel:+14785953906">478-595-3906 <span aria-hidden="true">↗</span></a>
+        </section>
+
+        <section id="request" class="request-panel" aria-labelledby="request-title">
+          <h2 id="request-title">Request service</h2>
+          <p id="demo-note">Try the demo with sample details. To arrange service, call AmeriPro.</p>
+          <noscript><p>Enable JavaScript to try the demo form.</p></noscript>
+          <form data-demo-form aria-describedby="demo-note">
+            <fieldset disabled>
+              <legend class="sr-only">Service request details</legend>
+              <div class="form-grid">
+                <label class="full-width">Service needed
+                  <select id="service" required>
+                    <option value="">Choose a service</option>
+                    <option value="grease-trap">Grease trap cleaning</option>
+                    <option value="exhaust-hood">Exhaust hood cleaning</option>
+                    <option value="equipment-repair">Equipment repair</option>
+                    <option value="unsure">I’m not sure</option>
+                  </select>
+                </label>
+                <label>Business name <input required autocomplete="off"></label>
+                <label>Service ZIP code <input required inputmode="numeric" autocomplete="off" pattern="[0-9]{5}" maxlength="5" title="Enter a five-digit ZIP code"></label>
+                <label class="full-width">Phone or email <input required autocomplete="off"></label>
+                <label class="full-width">Job details <span class="optional">(optional)</span><textarea rows="3"></textarea></label>
+              </div>
+              <button class="button button-dark" type="submit">Preview request <span aria-hidden="true">↗</span></button>
+            </fieldset>
+            <p class="form-status" role="status" data-form-status></p>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>AmeriPro Environmental Services</span>
+      <nav aria-label="Footer links">
+        <a href="https://pdf.ac/PKgRq66ed">Careers</a>
+        <a href="https://www.prolinecommercial.com/">Proline Commercial Services</a>
+        <a href="https://www.ameripro-environmental.com/">Current company site</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div class="mobile-actions">
+    <a class="button button-outline" href="tel:+14785953906">Call AmeriPro</a>
+    <a class="button button-lime" href="#request">Request service</a>
+  </div>
+</body>
+</html>
